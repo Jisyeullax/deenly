@@ -100,7 +100,6 @@ label.f{display:block;font-size:.78rem;font-weight:700;color:var(--ink2);margin:
 .tg.on{background:var(--accd);border-color:var(--accd)}.tg.on::after{left:22px;border-color:var(--accd)}
 .only-edit{display:none!important}
 body.editing .only-edit{display:inline-flex!important}body.editing .only-edit.blk{display:block!important}body.editing .only-edit.flx{display:flex!important}
-body.editing .no-edit{display:none!important}
 /* list rows */
 .item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--b2);background:var(--card);border-radius:18px;padding:10px 12px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
 .item:active{background:var(--accs)}
@@ -199,6 +198,59 @@ details.pn[open]{border-color:var(--line)}
 .ei{border:2px dashed var(--line);border-radius:18px;padding:12px;margin-bottom:12px;background:var(--card)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+.hb .hdesc{font-size:.86rem;color:var(--ink2);margin-top:4px;line-height:1.45}
+.hweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.hday{display:flex;flex-direction:column;align-items:center;gap:5px}
+.hday .hd{font:700 .68rem var(--font);text-align:center;color:var(--ink2);line-height:1.2}.hday .hd.today{color:var(--accd)}
+.hday .cell{width:34px;height:34px}
+.cctl{margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--b2);align-items:center}
+
+.tj-n{color:#537FFF}.tj-p{color:#4050FF}.tj-m{color:#000EBC}.tj-o{color:#2144C1}.tj-q{color:#DD0008}.tj-c{color:#D500B7}.tj-f{color:#9400A8}.tj-w{color:#58B800}.tj-i{color:#26BFFD}.tj-a{color:#169777}.tj-u{color:#169200}.tj-d{color:#9A9A9A}.tj-b{color:#9A9A9A}.tj-g{color:#FF7E1E}.tj-h{color:#9A9A9A}.tj-s{color:#9A9A9A}.tj-l{color:#9A9A9A}
+
+.hg{grid-template-columns:minmax(0,1fr) repeat(7,26px) 34px!important;gap:4px 3px!important}
+.hg .cell{width:26px;height:26px;border-radius:9px;border-width:1.8px}.hg .cell svg{width:14px;height:14px}
+.hg .hd{font-size:.62rem;line-height:1.2}
+.hg .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:.8rem;line-height:1.2}
+.hbk{padding:8px 0;border-bottom:1.5px dashed var(--b2)}.hbk:last-child{border-bottom:0}
+.hbk .hdesc{font-size:.8rem;color:var(--ink2);margin-top:6px;line-height:1.4}
+.hbk .cctl{margin-top:8px;padding-top:8px}
+.hst{display:grid;grid-template-columns:minmax(0,1fr) 54px 64px 38px 50px;gap:8px 6px;align-items:center;font-size:.82rem}
+.hst .hsh{font:700 .64rem var(--font);color:var(--ink2);text-align:center}.hst .hsh:first-child{text-align:left}
+.hst .nm{font-weight:700;line-height:1.2}.hst .n{text-align:center}
+.bar.mini{height:6px;margin-top:3px}
+
+.hg.hrw{margin-top:2px}
+.hlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.hg .nm.hlink{font-weight:700;font-size:.8rem;line-height:1.2}
+.hsc{overflow-x:auto;margin:0 -4px;padding:0 4px;-webkit-overflow-scrolling:touch}
+.hmt{display:grid;gap:3px;align-items:center;min-width:100%}
+.hmt .cell{width:24px;height:24px;border-radius:8px;border-width:1.8px;justify-self:center}.hmt .cell svg{width:13px;height:13px}
+.hvn{height:92px;display:flex;align-items:flex-end;justify-content:center;font:700 .7rem var(--font);color:var(--ink)}
+.hvn span{writing-mode:vertical-rl;transform:rotate(180deg);max-height:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdt{font:700 .78rem var(--font);color:var(--ink);display:flex;align-items:baseline;gap:4px;padding-left:2px}
+.hdt small{font-weight:600;font-size:.58rem;color:var(--ink2)}.hdt.today{color:var(--accd);text-decoration:underline}.hdt.sun small{color:var(--accd)}
+.hpc{height:24px;border-radius:8px;border:1.5px solid var(--b2);display:grid;place-items:center;font:700 .66rem var(--font);justify-self:stretch}.hpc.na{opacity:.4;border-style:dashed}
+.hman{padding:8px 0;border-bottom:1.5px dashed var(--b2)}.hman:last-child{border-bottom:0}.hman .cctl{border:0;margin-top:6px;padding:0}
+.hst{grid-template-columns:minmax(0,1fr) 92px 38px 50px!important}
+/* rapikan jarak tabel habit */
+.hg{grid-template-columns:minmax(0,1fr) repeat(7,25px) 30px!important;gap:10px 5px!important;align-items:center}
+.hg .cell{width:25px;height:25px}
+.hg .nm.hlink,.hg .nm{padding-right:8px;font-size:.78rem;line-height:1.3;word-break:normal;overflow-wrap:anywhere}
+.hg .hd{padding-bottom:2px}
+.hg.hrw{margin-top:0}
+.hmt{gap:8px 4px}
+.hdt{padding-left:4px}
+.hvn{margin-bottom:4px}
+.hst{gap:14px 8px!important}
+.hst .nm{padding-right:6px}
+.chips{margin-bottom:6px}
+.hg.hrw{padding:7px 0;border-bottom:1.5px dashed var(--b1)}
+.hg.hrw:last-of-type{border-bottom:0}
+
+#toast.act{pointer-events:auto}
+#toast .tbtn{margin-left:10px;background:none;border:0;color:var(--pop1);font:700 inherit var(--font);text-decoration:underline;cursor:pointer;padding:0}
+.ib.mkd{background:var(--accd);border-color:var(--accd);color:#fff}
+
 .badge svg{width:15px;height:15px}
 
 </style>
@@ -209,7 +261,7 @@ details.pn[open]{border-color:var(--line)}
   <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--accs)" stroke="var(--line)" stroke-width="2"/><path d="M21 21.5A8.5 8.5 0 1111 9.8a6.7 6.7 0 0010 11.700z" fill="var(--accd)"/><path d="M22.500 8l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z" fill="var(--pop1)" stroke="var(--line)" stroke-width="1"/></svg>Deenly</div>
   <div class="top-r">
    <div class="viewbar top-r"><button class="ib" data-act="edit-start" aria-label="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button><button class="ib" data-act="settings" aria-label="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button></div>
-   <div class="editbar"><span class="editpill">Edit</span><button class="btn sm ghost" data-act="edit-cancel">Batal</button><button class="btn sm pri" data-act="edit-save">Simpan</button></div>
+   <div class="editbar"><span class="editpill">Mode ubah</span><button class="btn sm pri" data-act="edit-done">Selesai</button></div>
   </div>
  </header>
  <nav id="nav" aria-label="Menu utama"></nav>
@@ -244,8 +296,18 @@ const THEMES=[["latte","Latte"],["mocha","Mocha"],["karamel","Karamel"],["rose",
 const BGS=[["grid","Kotak"],["dots","Polkadot"],["lines","Garis"],["plain","Polos"]];
 
 const SEED_HABITS=[
- ["Dzikir pagi",1],["Dzikir petang",1],["Sholat Dhuha",1],["Baca Al-Quran",1],["Sholat Tahajud",0],["Sholat rawatib",0],["Sedekah",0],["Istighfar 100x",0]
-].map((x,i)=>({id:"hb"+i,name:x[0],pin:x[1]}));
+ ["Dzikir pagi",1,"Dzikir yang dibaca di waktu pagi, mulai setelah Subuh. Isinya antara lain Ayat Kursi, Al-Ikhlas, Al-Falaq, An-Nas, dan doa-doa lain. Teksnya ada di menu Amalan, lalu Dzikir."],
+ ["Dzikir petang",1,"Dzikir yang dibaca di waktu sore, sekitar setelah Ashar sampai Maghrib. Isinya mirip dzikir pagi. Teksnya ada di menu Amalan, lalu Dzikir."],
+ ["Sholat Dhuha",1,"Sholat sunnah di waktu pagi menjelang siang, mulai sekitar 15-20 menit setelah matahari terbit sampai sebelum Dzuhur. Minimal 2 rakaat."],
+ ["Baca Al-Quran",1,"Membaca (tilawah) Al-Quran setiap hari sesuai target. Jumlah ayat per hari bisa kamu atur di Tracker, lalu Tilawah."],
+ ["Sholat Tahajud",0,"Sholat sunnah di malam hari setelah bangun tidur. Waktu terbaiknya di sepertiga malam terakhir. Minimal 2 rakaat."],
+ ["Sholat rawatib",0,"Sholat sunnah yang dikerjakan sebelum atau sesudah sholat wajib, misalnya 2 rakaat sebelum Subuh atau 2 rakaat sesudah Maghrib."],
+ ["Sedekah",0,"Memberi sebagian harta atau bantuan kepada orang lain karena Allah. Tidak harus banyak, yang penting rutin."],
+ ["Istighfar 100x",0,"Membaca istighfar (astaghfirullah) sebanyak 100 kali dalam sehari. Rasulullah SAW dikabarkan beristighfar sekitar seratus kali setiap hari."]
+];
+const SEED_HD={};
+const SEED_HABITS_OBJ=SEED_HABITS.map((x,i)=>{SEED_HD["hb"+i]=x[2];return{id:"hb"+i,name:x[0],pin:x[1],d:x[2]}});
+const hdesc=h=>h.d!==undefined?h.d:(SEED_HD[h.id]||"");
 
 const SEED_PANDUAN=[
  {id:"pd-tahajud",cat:"Sholat",title:"Sholat Tahajud",ar:"أُصَلِّي سُنَّةَ التَّهَجُّدِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",lat:"Ushalli sunnatat tahajjudi rak'ataini lillaahi ta'aalaa.",idn:"Aku niat sholat sunnah tahajud dua rakaat karena Allah Ta'ala.",body:"Waktu: setelah bangun dari tidur malam (setelah sholat Isya), terbaik di sepertiga malam terakhir sampai sebelum Subuh.\nJumlah: minimal 2 rakaat, salam setiap 2 rakaat (umumnya sampai 8-12 rakaat).\nCara: niat, takbiratul ihram, baca Al-Fatihah dan surat pendek, lalu sholat seperti biasa. Tutup dengan sholat Witir bila belum.\nSetelah sholat, perbanyak doa dan istighfar.",src:"Contoh awal. Silakan cek ulang dengan guru atau kitab yang kamu pakai."},
@@ -278,7 +340,7 @@ const SEED_DZIKIR=[
 
 function seedContent(){
  return {
-  habits:JSON.parse(JSON.stringify(SEED_HABITS)),
+  habits:JSON.parse(JSON.stringify(SEED_HABITS_OBJ)),
   hafalan:[],
   panduan:JSON.parse(JSON.stringify(SEED_PANDUAN)),
   dzikir:JSON.parse(JSON.stringify(SEED_DZIKIR)),
@@ -287,7 +349,7 @@ function seedContent(){
  };
 }
 function seedSettings(){
- return {theme:"latte",bg:"grid",fs:"m",rad:"m",accent:"",bgcol:"",latin:true,terj:true,arab:30,hijri:0};
+ return {theme:"latte",bg:"grid",tajwid:true,fs:"m",rad:"m",accent:"",bgcol:"",latin:true,terj:true,arab:30,hijri:0};
 }
 
 /* ===== Inti: util, penyimpanan, tema, router, mode edit ===== */
@@ -361,9 +423,10 @@ function applyTheme(){const s=D.settings,h=document.documentElement,st=h.style;
  const m=$('meta[name="theme-color"]');if(m)m.content=getComputedStyle(h).getPropertyValue("--bg").trim()||"#FBF3E8"}
 
 /* ===== toast & sheet ===== */
-let _tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove("on"),2200)}
+let ACT0_toast,_tt,_tfn=null;function toast(m,act){const t=$("#toast");t.innerHTML=esc(m)+(act?` <button class="tbtn" data-act="toast-act">${esc(act.label)}</button>`:"");_tfn=act?act.fn:null;t.classList.toggle("act",!!act);t.classList.add("on");clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove("on"),act?6000:2200)}
+ACT0_toast=()=>{const f=_tfn;_tfn=null;const t=$("#toast");t.classList.remove("on");f&&f()};
 function openSheet(html){const r=$("#sheet-root");r.innerHTML=`<div class="scrim" data-act="sheet-x"></div><div class="sheet" role="dialog">${html}</div>`;r.classList.add("on");document.body.classList.add("sheet-open")}
-function closeSheet(){const r=$("#sheet-root");r.classList.remove("on");r.innerHTML="";document.body.classList.remove("sheet-open")}
+function closeSheet(){E.card=null;const r=$("#sheet-root");r.classList.remove("on");r.innerHTML="";document.body.classList.remove("sheet-open")}
 let _ask=null;function ask(msg,label,fn){_ask=fn;openSheet(`<p style="margin:0 0 14px;font-weight:600">${esc(msg)}</p><div class="row gap"><button class="btn ghost sp" data-act="sheet-x">Batal</button><button class="btn pri sp" data-act="ask-yes">${esc(label||"Ya")}</button></div>`)}
 
 /* ===== posisi ayat ===== */
@@ -377,19 +440,29 @@ function segLabel(g){const n=AYAH[g.s-1];return g.from===1&&g.to===n?SURAH[g.s-1
 function segsLabel(gs){return gs.map(segLabel).join(" + ")}
 
 /* ===== router & render ===== */
-const R={route:"home",sholat:{tab:"jadwal",off:0},quran:{mode:"surah",q:"",juz:0,reader:null},amalan:{tab:"dzikir",zt:"pagi",pq:"",pc:"Semua"},tracker:{tab:"habit",wk:0,pm:0,open:null,sel:null}};
+const R={route:"home",sholat:{tab:"jadwal",off:0},quran:{mode:"surah",q:"",juz:0,reader:null},amalan:{tab:"dzikir",zt:"pagi",pq:"",pc:"Semua"},tracker:{tab:"habit",wk:0,hm:0,hy:0,hp:"w",pm:0,open:null,sel:null}};
 const VIEWS={};const ACT={},INP={},CHG={};
 const NAV=[["home","Beranda","home"],["quran","Quran","book"],["sholat","Sholat","moon"],["amalan","Amalan","beads"],["tracker","Tracker","list"]];
-const E={on:false,draft:null,til:null};
-const C=()=>E.on?E.draft:D.content;
-function startEdit(){E.draft=clone(D.content);E.til={s:D.til.s,a:D.til.a};E.on=true;render()}
-function cancelEdit(){E.on=false;E.draft=null;render()}
-function saveEdit(){D.content=E.draft;D.contentAt=Date.now();
- const t=E.til;if(t.s!==D.til.s||t.a!==D.til.a){const s=Math.min(114,Math.max(1,+t.s||1)),a=Math.min(AYAH[s-1],Math.max(0,+t.a||0));D.til={...D.til,s,a,ts:Date.now()}}
- E.on=false;E.draft=null;save();render();toast("Perubahan disimpan")}
+const E={show:false,card:null};
+const C=()=>D.content;
+const commit=()=>{D.contentAt=Date.now();save()};
+const FORMS={},CARDNAME={dzikir:"dzikir / doa",panduan:"panduan",habits:"habit"},CARDNEW={};
+function cardOpen(l,id){let item,isNew=false;
+ if(id){const f=C()[l].find(x=>x.id===id);if(!f)return;item=clone(f)}else{item=CARDNEW[l]();isNew=true}
+ if(l==="habits")item.d=hdesc(item);
+ E.card={l,id:item.id,item,isNew};
+ openSheet(`<h3>${isNew?"Tambah":"Ubah"} ${CARDNAME[l]}</h3>${FORMS[l](item)}
+  <div class="row gap mt">${isNew?"":`<button class="btn danger" data-act="card-del" aria-label="Hapus">${ic("trash")}</button>`}<button class="btn ghost sp" data-act="sheet-x">Batal</button><button class="btn pri sp" data-act="card-save">Simpan</button></div>`)}
+function cardSave(){const c=E.card;if(!c)return;
+ if(c.l==="habits"&&!String(c.item.name||"").trim()){toast("Isi nama habit dulu");return}
+ const a=C()[c.l],i=a.findIndex(x=>x.id===c.id);
+ if(i>=0)a[i]=c.item;else if(c.l==="habits")a.push(c.item);else a.unshift(c.item);
+ commit();closeSheet();render();toast("Tersimpan")}
+function cardDel(){const c=E.card;if(!c)return;const l=c.l,id=c.id;
+ ask("Hapus kartu ini? Tidak bisa dibatalkan.","Hapus",()=>{C()[l]=C()[l].filter(x=>x.id!==id);commit();render();toast("Dihapus")})}
 function go(r){if(!VIEWS[r])return;R.route=r;if(location.hash.slice(1)!==r)history.replaceState(null,"","#"+r);render(true)}
 function render(top){
- const y=window.scrollY;document.body.classList.toggle("editing",E.on);
+ const y=window.scrollY;document.body.classList.toggle("editing",E.show);
  const v=VIEWS[R.route];$("#view").innerHTML=v.html();
  $("#nav").innerHTML=NAV.map(n=>`<button data-act="nav" data-r="${n[0]}" class="${R.route===n[0]?"on":""}" aria-label="${n[1]}">${ic(n[2])}<span>${n[1]}</span></button>`).join("");
  if(v.mount)v.mount();
@@ -400,13 +473,14 @@ setInterval(()=>{const v=VIEWS[R.route];if(v&&v.tick)try{v.tick()}catch(e){}},10
 /* ===== delegasi event ===== */
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const f=ACT[t.dataset.act];if(f){e.preventDefault&&t.tagName==="A"&&e.preventDefault();f(t,e)}});
 document.addEventListener("input",e=>{const t=e.target;
- if(t.dataset.bind){const[l,id,f]=t.dataset.bind.split("|");const it=(C()[l]||[]).find(x=>x.id===id);if(it)it[f]=t.dataset.num?(+t.value||0):t.value}
+ if(t.dataset.bind){const[l,id,f]=t.dataset.bind.split("|");const it=E.card&&E.card.id===id?E.card.item:null;if(it)it[f]=t.dataset.num?(+t.value||0):t.value}
  else if(t.dataset.in&&INP[t.dataset.in])INP[t.dataset.in](t,e)});
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ch&&CHG[t.dataset.ch])CHG[t.dataset.ch](t,e)});
 Object.assign(ACT,{
  nav:t=>go(t.dataset.r),settings:()=>go("settings"),
- "edit-start":startEdit,"edit-cancel":cancelEdit,"edit-save":saveEdit,
- "sheet-x":closeSheet,"ask-yes":()=>{const f=_ask;closeSheet();_ask=null;f&&f()}
+ "edit-start":()=>{E.show=!E.show;render()},"edit-done":()=>{E.show=false;render()},
+ "card-edit":(t,e)=>{e&&e.preventDefault();cardOpen(t.dataset.l,t.dataset.id)},"card-new":t=>cardOpen(t.dataset.l,null),"card-save":cardSave,"card-del":cardDel,
+ "sheet-x":closeSheet,"toast-act":()=>ACT0_toast(),"ask-yes":()=>{const f=_ask;closeSheet();_ask=null;f&&f()}
 });
 window.addEventListener("hashchange",()=>{const r=location.hash.slice(1);if(VIEWS[r]&&r!==R.route){R.route=r;render(true)}});
 function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
@@ -474,6 +548,45 @@ async function getSurah(n){const key="s"+n;let v=await IDB.get(key);if(v&&v.ayat
  if(!v)throw new Error("offline");IDB.set(key,v);return v}
 const hasBismi=v=>v.n!==1&&v.n!==9&&norm(v.ayat[0].ar).replace(/\s+/g," ").startsWith("بسم الله الرحمن الرحيم");
 
+
+/* ===== Tajwid (alquran.cloud, edisi quran-tajweed) ===== */
+const TJL=[
+ ["n","#537FFF","Madd thabi'i","Dibaca panjang 2 harakat"],
+ ["p","#4050FF","Madd jaiz / 'aridh","Boleh 2, 4, atau 6 harakat"],
+ ["o","#2144C1","Madd wajib muttasil","Dibaca panjang 4-5 harakat"],
+ ["m","#000EBC","Madd lazim","Wajib dibaca 6 harakat"],
+ ["q","#DD0008","Qalqalah","Memantul saat berhenti"],
+ ["g","#FF7E1E","Ghunnah","Dengung 2 harakat"],
+ ["f","#9400A8","Ikhfa","Nun mati atau tanwin dibaca samar"],
+ ["c","#D500B7","Ikhfa syafawi","Mim mati bertemu ba, dibaca samar"],
+ ["i","#26BFFD","Iqlab","Nun mati atau tanwin menjadi mim"],
+ ["a","#169777","Idgham bighunnah","Melebur dengan dengung"],
+ ["u","#169200","Idgham bilaghunnah","Melebur tanpa dengung"],
+ ["w","#58B800","Idgham syafawi","Mim mati bertemu mim"],
+ ["h","#9A9A9A","Tidak dibaca","Hamzah wasal, lam syamsiyah, huruf yang tidak dibunyikan"],
+ ["d","#9A9A9A","Idgham mutajanisain / mutaqaribain","Dua huruf sejenis atau berdekatan melebur"]
+];
+function tjParse(txt){const out=[],re=/\[([a-z])(?::\d+)?\[([^\]]*)\]/g;let i=0,m;
+ const plain=x=>x.replace(/[\[\]]/g,"");
+ while((m=re.exec(txt))){if(m.index>i){const t=plain(txt.slice(i,m.index));if(t)out.push(["",t])}out.push([m[1],m[2]]);i=re.lastIndex}
+ if(i<txt.length){const t=plain(txt.slice(i));if(t)out.push(["",t])}return out}
+function tjStrip(segs){const plain=segs.map(x=>x[1]).join("");
+ if(!norm(plain).replace(/\s+/g," ").trim().startsWith("بسم الله الرحمن الرحيم"))return segs;
+ let sp=0;const out=[];
+ for(const[c,t]of segs){if(sp>=4){out.push([c,t]);continue}
+  let cut=-1;for(let i=0;i<t.length;i++){if(/\s/.test(t[i])){sp++;if(sp===4){cut=i;break}}}
+  if(cut>=0){const rest=t.slice(cut+1);if(rest)out.push([c,rest])}}
+ return out}
+async function getTajwid(n){const key="t"+n;let v=await IDB.get(key);if(v&&v.length===AYAH[n-1])return v;
+ const j=await jget(`https://api.alquran.cloud/v1/surah/${n}/quran-tajweed`),ay=j&&j.data&&j.data.ayahs;
+ if(!ay||ay.length!==AYAH[n-1])throw new Error("tajwid");
+ v=ay.map((x,i)=>{let sg=tjParse(String(x.text||""));if(n!==1&&n!==9&&i===0)sg=tjStrip(sg);return sg});
+ IDB.set(key,v);return v}
+const tjHtml=segs=>segs.map(x=>x[0]?`<span class="tj tj-${x[0]}">${esc(x[1])}</span>`:esc(x[1])).join("");
+const tjOn=()=>S().tajwid!==false;
+async function tjApply(root,s){if(!tjOn())return;let tj;try{tj=await getTajwid(s)}catch(e){return}
+ root.querySelectorAll(`.ar[data-ay^="${s}-"]`).forEach(el=>{const a=+el.dataset.ay.split("-")[1],sg=tj[a-1];if(sg&&sg.length&&el.isConnected)el.innerHTML=tjHtml(sg)})}
+
 /* ===== Beranda, Quran, Sholat & Kiblat ===== */
 const pcHtml=k=>{const p=rlog(k).p||[];return`<div class="pc">${SHOLAT.map((n,i)=>`<button class="${p[i]?"on":""}" data-act="pray" data-k="${k}" data-i="${i}" aria-pressed="${p[i]?"true":"false"}"><span class="circ">${ic("check")}</span>${n}</button>`).join("")}</div>`};
 ACT.pray=t=>{wlog(t.dataset.k,e=>{e.p=e.p||[0,0,0,0,0];const i=+t.dataset.i;e.p[i]=e.p[i]?0:1});render()};
@@ -501,7 +614,7 @@ VIEWS.home={
   const chips=pins.map(h=>`<button class="hchip ${(e.h||{})[h.id]?"on":""}" data-act="hab" data-k="${k}" data-id="${h.id}"><i></i>${esc(h.name)}</button>`).join("")+
    (pi.haram?`<span class="pill warn">${pi.haram}: tidak berpuasa</span>`:(sug||fast.length)?`<button class="hchip ${fast.length?"on":""}" data-act="fast-q" data-k="${k}" data-t="${fast[0]||sug}"><i></i>Puasa ${esc(PUASA.find(p=>p.id===(fast[0]||sug)).n)}</button>`:"");
   return`
-  <div class="only-edit blk note" style="margin-bottom:14px">Mode edit aktif. Buka tab Amalan, Tracker, atau Pengaturan untuk mengubah isi, lalu tekan Simpan.</div>
+  <div class="only-edit blk note" style="margin-bottom:14px">Mode ubah aktif. Buka tab Amalan atau Tracker, lalu tekan Ubah di kartu yang mau diedit. Tekan Selesai di atas kalau sudah.</div>
   <section class="card hero tape-host"><span class="tape"></span>
    <div style="font-weight:700">${fmtLong(now)}</div><div class="sub">${hijriStr(now)}</div>
    <div class="nx"><div><div class="sub">Sholat berikutnya${np.tomorrow?" (besok)":""}</div><div class="big">${np.name} <span style="font-size:1.4rem">${hm(np.at)}</span></div></div><div class="cd" id="cd" data-n="${np.name}">${fmtLeft(np.left)}</div></div>
@@ -550,13 +663,25 @@ Object.assign(ACT,{
  "q-retry":()=>loadReader(),
  "q-full":t=>{const s=+t.dataset.s;openReader([{s,from:1,to:AYAH[s-1]}],SURAH[s-1])},
  "q-opts":()=>openSheet(`<h3>Tampilan bacaan</h3>
+  <div class="sw"><span>Warna tajwid</span><button class="tg ${tjOn()?"on":""}" data-act="tgj" aria-label="tajwid"></button></div>
+  <div class="mt2"><button class="link" data-act="tj-legend">Lihat arti warna tajwid</button></div>
   <div class="sw"><span>Tampilkan latin</span><button class="tg ${S().latin?"on":""}" data-act="tg" data-k="latin" aria-label="latin"></button></div>
   <div class="sw"><span>Tampilkan terjemahan</span><button class="tg ${S().terj?"on":""}" data-act="tg" data-k="terj" aria-label="terjemahan"></button></div>
   <label class="f">Ukuran huruf Arab</label><input type="range" min="22" max="46" value="${S().arab}" data-in="arab">
   <button class="btn pri mt" style="width:100%" data-act="sheet-x">Selesai</button>`),
+ tgj:t=>{setSet("tajwid",!tjOn());t.classList.toggle("on");if(R.route==="quran"&&R.quran.reader)loadReader(true)},
+ "tj-legend":()=>openSheet(`<h3>Arti warna tajwid</h3><div class="sub" style="margin-bottom:8px">Warna ayat diambil dari data tajwid pihak ketiga. Jika ada yang terasa janggal, rujuk ke guru atau mushaf tajwid milikmu.</div>${TJL.map(x=>`<div class="row" style="padding:6px 0;border-bottom:1.5px dashed var(--b2);align-items:flex-start"><span class="ar" style="color:${x[1]};font-size:1.5rem;line-height:1.2;width:34px;flex:none;text-align:center">●</span><div class="sp"><b>${x[2]}</b><div class="sub">${x[3]}</div></div></div>`).join("")}<button class="btn pri mt" style="width:100%" data-act="sheet-x">Tutup</button>`),
  tg:t=>{setSet(t.dataset.k,!S()[t.dataset.k]);t.classList.toggle("on");if(R.route==="quran"&&R.quran.reader)loadReader()},
- mark:t=>{setTilPos({s:+t.dataset.s,a:+t.dataset.a});toast(`Ditandai: ${SURAH[+t.dataset.s-1]} ayat ${t.dataset.a}`);if(R.quran.reader)loadReader(true)}
+ mark:t=>{const s=+t.dataset.s,a=+t.dataset.a;
+  if(D.til.s===s&&D.til.a===a){if(D.til.undo)undoMark();else toast("Ayat ini sudah ditandai");return}
+  const e=rlog(dkey()),snap={s:D.til.s,a:D.til.a,khatam:D.til.khatam||0,k:dkey(),ps:e.ps?{s:e.ps.s,a:e.ps.a}:null,t:e.t||0};
+  setTilPos({s,a});D.til={...D.til,undo:snap,ts:Date.now()};save();
+  toast(`Ditandai: ${SURAH[s-1]} ayat ${a}`,{label:"Urungkan",fn:undoMark});if(R.quran.reader)loadReader(true)}
 });
+function undoMark(){const u=D.til.undo;if(!u)return;
+ D.til={...D.til,s:u.s,a:u.a,khatam:u.khatam,undo:null,ts:Date.now()};
+ if(u.k===dkey())wlog(dkey(),e=>{if(u.ps)e.ps=u.ps;else delete e.ps;e.t=u.t});
+ save();toast("Tanda dibatalkan");if(R.route==="quran"&&R.quran.reader)loadReader(true);else render()}
 INP.qsearch=t=>{R.quran.q=t.value;const l=$("#qlist");if(l)l.innerHTML=qListHtml()};
 INP.arab=t=>{S().arab=+t.value;D.settingsAt=Date.now();save();const r=$("#rd");if(r)r.style.setProperty("--ar",t.value+"px");document.documentElement.style.setProperty("--arsz",t.value+"px");$$("#rd .ar").forEach(x=>x.style.fontSize=t.value+"px")};
 async function loadReader(keep){const rd=R.quran.reader;if(!rd)return;const box=$("#rd");if(!box)return;const y=window.scrollY;let html="";
@@ -565,12 +690,13 @@ async function loadReader(keep){const rd=R.quran.reader;if(!rd)return;const box=
    html+=`<div class="center" style="margin:4px 0 10px"><div style="font:600 1.15rem var(--head)">${SURAH[g.s-1]}</div><div class="sub">${esc(v.arti||(m&&m.arti)||"")}${v.arti||m?" · ":""}${AYAH[g.s-1]} ayat</div></div>`;
    if(g.from===1&&g.s!==1&&g.s!==9&&!hasBismi(v))html+=`<div class="bismi ar" style="font-size:${st.arab+4}px">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
    for(const a of v.ayat.slice(g.from-1,g.to)){const mk=pos.s===g.s&&pos.a===a.a;
-    html+=`<div class="ay ${mk?"mk":""}" id="ay-${g.s}-${a.a}"><div class="row"><span class="badge sm"><span>${a.a}</span></span><span class="sp"></span><button class="ib" style="width:34px;height:34px;border-width:1.5px" data-act="mark" data-s="${g.s}" data-a="${a.a}" aria-label="Tandai terakhir dibaca">${ic("mark")}</button></div>
-     <div class="ar" lang="ar" style="font-size:${st.arab}px">${esc(a.ar)}</div>${st.latin&&a.lat?`<div class="lat">${esc(a.lat)}</div>`:""}${st.terj&&a.id?`<div class="idn">${esc(a.id)}</div>`:""}</div>`}
+    html+=`<div class="ay ${mk?"mk":""}" id="ay-${g.s}-${a.a}"><div class="row"><span class="badge sm"><span>${a.a}</span></span><span class="sp"></span><button class="ib ${mk?"mkd":""}" style="width:34px;height:34px;border-width:1.5px" data-act="mark" data-s="${g.s}" data-a="${a.a}" aria-label="${mk?"Batalkan tanda terakhir dibaca":"Tandai terakhir dibaca"}">${ic("mark")}</button></div>
+     <div class="ar" lang="ar" data-ay="${g.s}-${a.a}" style="font-size:${st.arab}px">${esc(a.ar)}</div>${st.latin&&a.lat?`<div class="lat">${esc(a.lat)}</div>`:""}${st.terj&&a.id?`<div class="idn">${esc(a.id)}</div>`:""}</div>`}
    const full=g.from===1&&g.to===AYAH[g.s-1];
    if(!full)html+=`<div class="center mt"><button class="btn sm" data-act="q-full" data-s="${g.s}">Buka seluruh surat</button></div>`;
    else if(rd.segs.length===1){html+=`<div class="row mt">${g.s>1?`<button class="btn sm" data-act="q-full" data-s="${g.s-1}">${ic("left")} ${SURAH[g.s-2]}</button>`:""}<span class="sp"></span>${g.s<114?`<button class="btn sm" data-act="q-full" data-s="${g.s+1}">${SURAH[g.s]} ${ic("right")}</button>`:""}</div>`}}
   box.innerHTML=html;
+  if(tjOn())rd.segs.forEach(g=>{tjApply(box,g.s)});
   if(keep)window.scrollTo(0,y);else if(rd.scroll){const el=document.getElementById(rd.scroll);if(el)el.scrollIntoView({block:"center"});rd.scroll=null}
  }catch(e){box.innerHTML=`<div class="empty">Ayat belum bisa dimuat. Pastikan internet aktif.<br><button class="btn mt" data-act="q-retry">Coba lagi</button></div>`}}
 
@@ -639,10 +765,9 @@ function updateDial(){const rose=$("#rose"),arr=$("#arrow");if(!rose)return;cons
 const ZT=[["pagi","Pagi"],["petang","Petang"],["matsurat","Al-Ma'tsurat"],["lain","Lainnya"]];
 const PCATS=["Sholat","Doa","Puasa","Lainnya"];
 const inTab=(it,t)=>t==="pagi"?(it.g==="pagi"||it.g==="both"):t==="petang"?(it.g==="petang"||it.g==="both"):it.g===t;
-function moveIn(list,id,d,fn){const arr=C()[list],idx=arr.findIndex(x=>x.id===id);if(idx<0)return;let j=idx+d;while(j>=0&&j<arr.length&&fn&&!fn(arr[j]))j+=d;if(j<0||j>=arr.length)return;[arr[idx],arr[j]]=[arr[j],arr[idx]]}
-ACT.mv=t=>{const l=t.dataset.l,f=l==="dzikir"?(x=>inTab(x,R.amalan.zt)):null;moveIn(l,t.dataset.id,+t.dataset.d,f);render()};
-ACT.del=t=>{const l=t.dataset.l,id=t.dataset.id;ask("Hapus item ini? (berlaku setelah kamu menekan Simpan)","Hapus",()=>{const a=C()[l],i=a.findIndex(x=>x.id===id);if(i>=0)a.splice(i,1);render()})};
-const ctl=(l,id)=>`<button class="ib" style="width:34px;height:34px;border-width:1.5px" data-act="mv" data-l="${l}" data-id="${id}" data-d="-1" aria-label="Naik">${ic("up")}</button><button class="ib" style="width:34px;height:34px;border-width:1.5px" data-act="mv" data-l="${l}" data-id="${id}" data-d="1" aria-label="Turun">${ic("down")}</button><button class="ib" style="width:34px;height:34px;border-width:1.5px" data-act="del" data-l="${l}" data-id="${id}" aria-label="Hapus">${ic("trash")}</button>`;
+function moveIn(list,id,d,fn){const arr=C()[list],idx=arr.findIndex(x=>x.id===id);if(idx<0)return false;let j=idx+d;while(j>=0&&j<arr.length&&fn&&!fn(arr[j]))j+=d;if(j<0||j>=arr.length)return false;[arr[idx],arr[j]]=[arr[j],arr[idx]];return true}
+ACT.mv=t=>{const l=t.dataset.l,f=l==="dzikir"?(x=>inTab(x,R.amalan.zt)):null;if(moveIn(l,t.dataset.id,+t.dataset.d,f))commit();render()};
+const ctl=(l,id)=>`<div class="row gap only-edit flx cctl"><button class="btn sm" data-act="card-edit" data-l="${l}" data-id="${id}">${ic("pencil")} Ubah</button><span class="sp"></span><button class="ib" style="width:34px;height:34px;border-width:1.5px" data-act="mv" data-l="${l}" data-id="${id}" data-d="-1" aria-label="Naik">${ic("up")}</button><button class="ib" style="width:34px;height:34px;border-width:1.5px" data-act="mv" data-l="${l}" data-id="${id}" data-d="1" aria-label="Turun">${ic("down")}</button></div>`;
 
 VIEWS.amalan={
  html(){const a=R.amalan;return`<div class="chips"><button class="chip ${a.tab==="dzikir"?"on":""}" data-act="am-tab" data-t="dzikir">Dzikir</button><button class="chip ${a.tab==="panduan"?"on":""}" data-act="am-tab" data-t="panduan">Panduan ibadah</button></div>`+(a.tab==="dzikir"?dzikirHtml():panduanHtml())},
@@ -653,58 +778,56 @@ ACT["z-tab"]=t=>{R.amalan.zt=t.dataset.t;render()};
 
 function dzikirHtml(){const zt=R.amalan.zt,items=C().dzikir.filter(it=>inTab(it,zt)),z=rlog(dkey()).z||{};
  const tabs=`<div class="chips">${ZT.map(x=>`<button class="chip ${zt===x[0]?"on":""}" data-act="z-tab" data-t="${x[0]}">${x[1]}</button>`).join("")}</div>`;
- if(E.on){return tabs+`<div class="row gap wrap" style="margin-bottom:12px"><button class="btn sm" data-act="z-add">${ic("plus")} Tambah dzikir / doa</button><button class="btn sm" data-act="z-addq">${ic("plus")} Tambah ayat Quran</button></div>`+
-  (items.map(it=>`<div class="ei"><div class="row wrap"><b class="sp">${esc(it.t||"Tanpa judul")}</b>${ctl("dzikir",it.id)}</div>
-   <label class="f">Judul</label><input type="text" value="${esc(it.t)}" data-bind="dzikir|${it.id}|t">
-   <div class="row gap"><div class="sp"><label class="f">Jumlah baca</label><input type="number" min="1" value="${it.n}" data-bind="dzikir|${it.id}|n" data-num="1"></div>
-   <div class="sp"><label class="f">Waktu</label><select data-ch="zg" data-id="${it.id}">${[["pagi","Pagi"],["petang","Petang"],["both","Pagi & petang"],["matsurat","Al-Ma'tsurat"],["lain","Lainnya"]].map(o=>`<option value="${o[0]}" ${it.g===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div></div>
-   ${it.ref?`<div class="note mt">Teks otomatis dari Al-Quran: ${esc(segLabel({s:it.ref.s,from:it.ref.from,to:it.ref.to}))}</div>`:`<label class="f">Teks Arab</label><textarea dir="rtl" lang="ar" style="font-family:var(--arab);font-size:1.2rem" data-bind="dzikir|${it.id}|ar">${esc(it.ar||"")}</textarea>
-   <label class="f">Latin</label><textarea data-bind="dzikir|${it.id}|lat">${esc(it.lat||"")}</textarea><label class="f">Arti</label><textarea data-bind="dzikir|${it.id}|idn">${esc(it.idn||"")}</textarea>`}
-   <label class="f">Sumber / catatan</label><input type="text" value="${esc(it.src||"")}" data-bind="dzikir|${it.id}|src"></div>`).join("")||`<div class="empty">Belum ada isi di tab ini.</div>`)}
+ const addbar=`<div class="row gap wrap only-edit flx" style="margin-bottom:12px"><button class="btn sm" data-act="card-new" data-l="dzikir">${ic("plus")} Tambah dzikir / doa</button><button class="btn sm" data-act="z-addq">${ic("plus")} Tambah ayat Quran</button></div>`;
  const done=items.filter(it=>(z[it.id+"|"+zt]||0)>=it.n).length;
- const intro=zt==="matsurat"?`<div class="note" style="margin-bottom:12px">Bagian Al-Quran dari Al-Ma'tsurat sudah terisi dan teksnya diambil langsung dari Al-Quran. Untuk doa-doa lainnya, tambahkan sendiri lewat tombol Edit di atas (tempel dari buku atau aplikasi Al-Ma'tsurat milikmu).</div>`:"";
- return tabs+intro+(items.length?`<div class="row" style="margin-bottom:10px"><span class="sub sp">Selesai ${done} dari ${items.length}</span><button class="link no-edit" data-act="z-reset">Atur ulang hari ini</button></div>`:"")+
+ const intro=zt==="matsurat"?`<div class="note" style="margin-bottom:12px">Bagian Al-Quran dari Al-Ma'tsurat sudah terisi dan teksnya diambil langsung dari Al-Quran. Untuk doa-doa lainnya, tambahkan sendiri: tekan ikon pensil di atas, lalu Tambah dzikir / doa (tempel dari buku atau aplikasi Al-Ma'tsurat milikmu).</div>`:"";
+ return tabs+addbar+intro+(items.length?`<div class="row" style="margin-bottom:10px"><span class="sub sp">Selesai ${done} dari ${items.length}</span><button class="link no-edit" data-act="z-reset">Atur ulang hari ini</button></div>`:"")+
   (items.map(it=>{const key=it.id+"|"+zt,c=z[key]||0,ok=c>=it.n;
    return`<div class="cnt ${ok?"done":""}" role="button" tabindex="0" data-act="zc" data-key="${key}" data-n="${it.n}"><span class="k">${c}/${it.n}x</span><b>${esc(it.t)}</b>
     ${it.ref?`<div class="refbox" data-ref="${it.ref.s}:${it.ref.from}:${it.ref.to}"><div class="sub">Memuat ayat...</div></div>`:`<div class="ar" lang="ar" style="font-size:${S().arab-2}px;margin-top:6px">${esc(it.ar||"")}</div>${S().latin&&it.lat?`<div class="lat">${esc(it.lat)}</div>`:""}${S().terj&&it.idn?`<div class="idn">${esc(it.idn)}</div>`:""}`}
-    ${it.src?`<div class="sub mt2">${esc(it.src)}</div>`:""}<div class="sub mt2">Ketuk untuk menghitung</div></div>`}).join("")||`<div class="empty">Belum ada isi di tab ini.</div>`)}
+    ${it.src?`<div class="sub mt2">${esc(it.src)}</div>`:""}<div class="sub mt2 no-edit">Ketuk untuk menghitung</div>${ctl("dzikir",it.id)}</div>`}).join("")||`<div class="empty">Belum ada isi di tab ini.</div>`)}
 ACT.zc=t=>{const key=t.dataset.key,n=+t.dataset.n;wlog(dkey(),e=>{e.z=e.z||{};const c=e.z[key]||0;e.z[key]=c>=n?0:c+1});render()};
 ACT["z-reset"]=()=>{wlog(dkey(),e=>{const zt=R.amalan.zt;for(const k of Object.keys(e.z||{}))if(k.endsWith("|"+zt))delete e.z[k]});render()};
-CHG.zg=t=>{const it=C().dzikir.find(x=>x.id===t.dataset.id);if(it){it.g=t.value;render()}};
-ACT["z-add"]=()=>{const zt=R.amalan.zt;C().dzikir.unshift({id:"z"+uid(),t:"",g:zt==="lain"||zt==="matsurat"?zt:zt,n:1,ar:"",lat:"",idn:"",src:""});render()};
+CHG.zg=t=>{if(E.card)E.card.item.g=t.value};
+CARDNEW.dzikir=()=>{const zt=R.amalan.zt;return{id:"z"+uid(),t:"",g:zt,n:1,ar:"",lat:"",idn:"",src:""}};
+FORMS.dzikir=it=>`<label class="f">Judul</label><input type="text" value="${esc(it.t)}" data-bind="dzikir|${it.id}|t">
+  <div class="row gap"><div class="sp"><label class="f">Jumlah baca</label><input type="number" min="1" value="${it.n}" data-bind="dzikir|${it.id}|n" data-num="1"></div>
+  <div class="sp"><label class="f">Waktu</label><select data-ch="zg">${[["pagi","Pagi"],["petang","Petang"],["both","Pagi & petang"],["matsurat","Al-Ma'tsurat"],["lain","Lainnya"]].map(o=>`<option value="${o[0]}" ${it.g===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div></div>
+  ${it.ref?`<div class="note mt">Teks otomatis dari Al-Quran: ${esc(segLabel({s:it.ref.s,from:it.ref.from,to:it.ref.to}))}</div>`:`<label class="f">Teks Arab</label><textarea dir="rtl" lang="ar" style="font-family:var(--arab);font-size:1.2rem" data-bind="dzikir|${it.id}|ar">${esc(it.ar||"")}</textarea>
+  <label class="f">Latin</label><textarea data-bind="dzikir|${it.id}|lat">${esc(it.lat||"")}</textarea><label class="f">Arti</label><textarea data-bind="dzikir|${it.id}|idn">${esc(it.idn||"")}</textarea>`}
+  <label class="f">Sumber / catatan</label><input type="text" value="${esc(it.src||"")}" data-bind="dzikir|${it.id}|src">`;
 ACT["z-addq"]=()=>openSheet(`<h3>Tambah ayat Quran</h3><p class="sub">Teks Arab, latin, dan terjemahan akan diambil otomatis.</p>
  <label class="f">Surat</label><select id="aq-s">${SURAH.map((n,i)=>`<option value="${i+1}">${i+1}. ${n} (${AYAH[i]} ayat)</option>`).join("")}</select>
  <div class="row gap"><div class="sp"><label class="f">Dari ayat</label><input type="number" id="aq-f" min="1" value="1"></div><div class="sp"><label class="f">Sampai ayat</label><input type="number" id="aq-t" min="1" value="1"></div></div>
  <label class="f">Dibaca berapa kali</label><input type="number" id="aq-n" min="1" value="1">
  <button class="btn pri mt" style="width:100%" data-act="z-addq-ok">Tambahkan</button>`);
 ACT["z-addq-ok"]=()=>{const s=+$("#aq-s").value,max=AYAH[s-1];let f=Math.min(max,Math.max(1,+$("#aq-f").value||1)),t=Math.min(max,Math.max(f,+$("#aq-t").value||f)),n=Math.max(1,+$("#aq-n").value||1);
- C().dzikir.unshift({id:"z"+uid(),t:segLabel({s,from:f,to:t}),g:R.amalan.zt==="lain"?"lain":R.amalan.zt==="matsurat"?"matsurat":R.amalan.zt,n,ref:{s,from:f,to:t},src:""});closeSheet();render()};
+ C().dzikir.unshift({id:"z"+uid(),t:segLabel({s,from:f,to:t}),g:R.amalan.zt==="lain"?"lain":R.amalan.zt==="matsurat"?"matsurat":R.amalan.zt,n,ref:{s,from:f,to:t},src:""});commit();closeSheet();render()};
 async function hydrateRefs(){const st=S();for(const el of $$(".refbox")){const[s,f,t]=el.dataset.ref.split(":").map(Number);
- try{const v=await getSurah(s);if(!el.isConnected)continue;el.innerHTML=v.ayat.slice(f-1,t).map(a=>`<div class="ar" lang="ar" style="font-size:${Math.max(22,st.arab-3)}px;margin-top:6px">${esc(a.ar)} <span class="sub" style="font-family:var(--font)">(${a.a})</span></div>${st.latin&&a.lat?`<div class="lat">${esc(a.lat)}</div>`:""}${st.terj&&a.id?`<div class="idn">${esc(a.id)}</div>`:""}`).join("")}
+ try{const v=await getSurah(s);if(!el.isConnected)continue;el.innerHTML=v.ayat.slice(f-1,t).map(a=>`<div class="ar" lang="ar" data-ay="${s}-${a.a}" style="font-size:${Math.max(22,st.arab-3)}px;margin-top:6px">${esc(a.ar)} <span class="sub" style="font-family:var(--font)">(${a.a})</span></div>${st.latin&&a.lat?`<div class="lat">${esc(a.lat)}</div>`:""}${st.terj&&a.id?`<div class="idn">${esc(a.id)}</div>`:""}`).join("");tjApply(el,s)}
  catch(e){el.innerHTML=`<div class="sub">Ayat perlu internet untuk dimuat pertama kali.</div>`}}}
 
 /* ---- Panduan ibadah ---- */
 function panduanListHtml(){const a=R.amalan,q=a.pq.trim().toLowerCase();
  const items=C().panduan.filter(p=>(a.pc==="Semua"||p.cat===a.pc)&&(!q||[p.title,p.ar,p.lat,p.idn,p.body,p.src].join(" ").toLowerCase().includes(q)));
- return items.map(p=>`<details class="pn"><summary><div class="row"><span class="sp">${esc(p.title||"Tanpa judul")}</span><span class="pill">${esc(p.cat)}</span></div></summary>
+ return items.map(p=>`<details class="pn" ${E.show?"open":""}><summary><div class="row"><span class="sp">${esc(p.title||"Tanpa judul")}</span><span class="pill">${esc(p.cat)}</span></div></summary>
   ${p.ar?`<div class="ar" lang="ar" style="font-size:${S().arab-2}px;margin-top:10px">${esc(p.ar)}</div>`:""}${p.lat?`<div class="lat">${esc(p.lat)}</div>`:""}${p.idn?`<div class="idn pre">${esc(p.idn)}</div>`:""}
   ${p.body?`<div class="pre mt" style="font-size:.93rem">${esc(p.body)}</div>`:""}${p.src?`<div class="sub mt2">${esc(p.src)}</div>`:""}
-  <div class="mt"><button class="btn sm" data-act="p-copy" data-id="${p.id}">Salin teks</button></div></details>`).join("")||`<div class="empty">Belum ada catatan. Tekan tombol Edit di atas untuk menambahkan doa atau tata cara ibadah dari mana pun.</div>`}
+  <div class="mt"><button class="btn sm" data-act="p-copy" data-id="${p.id}">Salin teks</button></div>${ctl("panduan",p.id)}</details>`).join("")||`<div class="empty">Belum ada catatan. Tekan ikon pensil di atas, lalu Tambah panduan / doa, untuk menyimpan doa atau tata cara ibadah dari mana pun.</div>`}
 function panduanHtml(){const a=R.amalan;
- if(E.on){return`<div class="row" style="margin-bottom:12px"><button class="btn sm" data-act="p-add">${ic("plus")} Tambah panduan / doa</button></div>`+C().panduan.map(p=>`<div class="ei"><div class="row wrap"><b class="sp">${esc(p.title||"Tanpa judul")}</b>${ctl("panduan",p.id)}</div>
-  <label class="f">Judul</label><input type="text" value="${esc(p.title)}" data-bind="panduan|${p.id}|title">
-  <label class="f">Kategori</label><select data-ch="pcat" data-id="${p.id}">${PCATS.map(c=>`<option ${p.cat===c?"selected":""}>${c}</option>`).join("")}</select>
+ return`<div class="row only-edit flx" style="margin-bottom:12px"><button class="btn sm" data-act="card-new" data-l="panduan">${ic("plus")} Tambah panduan / doa</button></div><section class="card"><input type="search" placeholder="Cari doa atau tata cara" value="${esc(a.pq)}" data-in="psearch">
+  <div class="chips mt">${["Semua",...PCATS].map(c=>`<button class="chip ${a.pc===c?"on":""}" data-act="p-cat" data-c="${c}">${c}</button>`).join("")}</div></section><div id="plist">${panduanListHtml()}</div>`}
+CARDNEW.panduan=()=>({id:"p"+uid(),cat:R.amalan.pc!=="Semua"?R.amalan.pc:"Doa",title:"",ar:"",lat:"",idn:"",body:"",src:""});
+FORMS.panduan=p=>`<label class="f">Judul</label><input type="text" value="${esc(p.title)}" data-bind="panduan|${p.id}|title">
+  <label class="f">Kategori</label><select data-ch="pcat">${PCATS.map(c=>`<option ${p.cat===c?"selected":""}>${c}</option>`).join("")}</select>
   <label class="f">Teks Arab / niat (opsional)</label><textarea dir="rtl" lang="ar" style="font-family:var(--arab);font-size:1.2rem" data-bind="panduan|${p.id}|ar">${esc(p.ar||"")}</textarea>
   <label class="f">Latin (opsional)</label><textarea data-bind="panduan|${p.id}|lat">${esc(p.lat||"")}</textarea>
   <label class="f">Arti (opsional)</label><textarea data-bind="panduan|${p.id}|idn">${esc(p.idn||"")}</textarea>
   <label class="f">Isi / tata cara / catatan</label><textarea style="min-height:130px" data-bind="panduan|${p.id}|body">${esc(p.body||"")}</textarea>
-  <label class="f">Sumber (misalnya akun sosmed atau kitab)</label><input type="text" value="${esc(p.src||"")}" data-bind="panduan|${p.id}|src"></div>`).join("")}
- return`<section class="card"><input type="search" placeholder="Cari doa atau tata cara" value="${esc(a.pq)}" data-in="psearch">
-  <div class="chips mt">${["Semua",...PCATS].map(c=>`<button class="chip ${a.pc===c?"on":""}" data-act="p-cat" data-c="${c}">${c}</button>`).join("")}</div></section><div id="plist">${panduanListHtml()}</div>`}
+  <label class="f">Sumber (misalnya akun sosmed atau kitab)</label><input type="text" value="${esc(p.src||"")}" data-bind="panduan|${p.id}|src">`;
 INP.psearch=t=>{R.amalan.pq=t.value;const l=$("#plist");if(l)l.innerHTML=panduanListHtml()};
 ACT["p-cat"]=t=>{R.amalan.pc=t.dataset.c;render()};
-ACT["p-add"]=()=>{C().panduan.unshift({id:"p"+uid(),cat:R.amalan.pc!=="Semua"?R.amalan.pc:"Doa",title:"",ar:"",lat:"",idn:"",body:"",src:""});render(true)};
-CHG.pcat=t=>{const it=C().panduan.find(x=>x.id===t.dataset.id);if(it)it.cat=t.value};
+CHG.pcat=t=>{if(E.card)E.card.item.cat=t.value};
 ACT["p-copy"]=t=>{const p=D.content.panduan.find(x=>x.id===t.dataset.id);if(!p)return;const txt=[p.title,p.ar,p.lat,p.idn,p.body,p.src].filter(Boolean).join("\n\n");
  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Teks disalin"),()=>toast("Tidak bisa menyalin otomatis"))};
 
@@ -722,42 +845,92 @@ function tilToday(){const e=rlog(dkey()),per=Math.max(1,Math.min(500,+C().perDay
  return{per,ps,a1,segs,t,label:segsLabel(segs)||"-",pct:Math.min(100,Math.round(t/per*100))}}
 function setTilPos(p){const old=D.til,oa=absIdx(old),na=absIdx(p);
  wlog(dkey(),e=>{if(!e.ps)e.ps={s:old.s,a:old.a};let d=na-absIdx(e.ps);if(d<-3000)d+=TOTAL;else if(d<0)d=0;e.t=d});
- D.til={...old,s:p.s,a:p.a,khatam:(old.khatam||0)+(na<oa-3000?1:0),ts:Date.now()};save()}
+ D.til={...old,s:p.s,a:p.a,khatam:(old.khatam||0)+(na<oa-3000?1:0),undo:null,ts:Date.now()};save()}
 ACT["til-read"]=()=>{const t=tilToday();openReader(t.segs,"Target tilawah: "+t.label)};
 ACT["til-done"]=()=>{const t=tilToday(),cur=absIdx(D.til),goal=absIdx(t.ps)+t.per;if(goal>cur)setTilPos(advance(D.til,goal-cur));toast("Tilawah hari ini tercatat");render()};
 ACT["til-add"]=()=>{const n=Math.max(1,Math.min(1000,+($("#til-n")||{}).value||0));if(!n)return;setTilPos(advance(D.til,n));toast(n+" ayat dicatat");render()};
 function tilawahHtml(){const t=tilToday(),days=[];for(let i=6;i>=0;i--){const d=addD(new Date(),-i);days.push([DAYS3[d.getDay()],rlog(dkey(d)).t||0])}
- const edit=E.on?`<section class="card ed"><h3>Atur target tilawah</h3>
-  <label class="f">Target ayat per hari</label><input type="number" min="1" max="500" value="${C().perDay}" data-in="perday">
-  <label class="f">Posisi terakhir dibaca (target berlanjut dari sini)</label>
-  <div class="row gap"><select data-ch="tpos-s" class="sp">${SURAH.map((n,i)=>`<option value="${i+1}" ${E.til.s===i+1?"selected":""}>${i+1}. ${n}</option>`).join("")}</select><input type="number" min="0" value="${E.til.a}" style="width:90px" data-in="tpos-a" aria-label="Ayat terakhir"></div>
-  <div class="sub mt2">Isi ayat 0 bila belum mulai dari surat tersebut.</div></section>`:"";
- return edit+`<section class="card"><h3>Target hari ini</h3><div class="big" style="font-size:1.5rem">${esc(t.label)}</div><div class="sub">${t.per} ayat per hari</div>
+ return`<section class="card"><div class="row"><h3 class="sp">Target hari ini</h3><button class="btn sm only-edit" data-act="til-edit">${ic("pencil")} Ubah</button></div><div class="big" style="font-size:1.5rem">${esc(t.label)}</div><div class="sub">${t.per} ayat per hari</div>
   <div class="bar mt"><b style="width:${t.pct}%"></b></div><div class="sub mt2">Sudah dibaca ${t.t} dari ${t.per} ayat</div>
   <div class="row gap mt wrap"><button class="btn" data-act="til-read">${ic("book")} Baca sekarang</button><button class="btn pri" data-act="til-done">${ic("check")} Selesai</button></div>
   <label class="f">Atau catat jumlah ayat yang dibaca</label><div class="row gap"><input type="number" id="til-n" min="1" placeholder="Jumlah ayat" style="max-width:160px"><button class="btn" data-act="til-add">Catat</button></div></section>
  <section class="card"><h3>Posisi & riwayat</h3><div class="row"><span class="sp">Terakhir dibaca</span><b>${D.til.a?SURAH[D.til.s-1]+" ayat "+D.til.a:"Belum ada"}</b></div>
   <div class="row mt2"><span class="sp">Khatam</span><b>${D.til.khatam||0} kali</b></div>
   <div class="chart mt" role="img" aria-label="Ayat dibaca 7 hari terakhir">${bars(days)}</div></section>`}
-INP.perday=t=>{C().perDay=Math.max(1,Math.min(500,+t.value||1))};
-CHG["tpos-s"]=t=>{E.til.s=+t.value;E.til.a=Math.min(E.til.a,AYAH[E.til.s-1])};
-INP["tpos-a"]=t=>{E.til.a=Math.max(0,Math.min(AYAH[E.til.s-1],+t.value||0))};
+ACT["til-edit"]=()=>openSheet(`<h3>Atur target tilawah</h3>
+ <label class="f">Target ayat per hari</label><input type="number" min="1" max="500" value="${+C().perDay||20}" id="te-per">
+ <label class="f">Posisi terakhir dibaca (target berlanjut dari sini)</label>
+ <div class="row gap"><select id="te-s" class="sp">${SURAH.map((n,i)=>`<option value="${i+1}" ${D.til.s===i+1?"selected":""}>${i+1}. ${n}</option>`).join("")}</select><input type="number" min="0" value="${D.til.a}" style="width:90px" id="te-a" aria-label="Ayat terakhir"></div>
+ <div class="sub mt2">Isi ayat 0 bila belum mulai dari surat tersebut.</div>
+ <div class="row gap mt"><button class="btn ghost sp" data-act="sheet-x">Batal</button><button class="btn pri sp" data-act="til-edit-ok">Simpan</button></div>`);
+ACT["til-edit-ok"]=()=>{const per=Math.max(1,Math.min(500,+$("#te-per").value||20)),s=Math.min(114,Math.max(1,+$("#te-s").value||1)),a=Math.min(AYAH[s-1],Math.max(0,+$("#te-a").value||0));
+ let moved=false;if(per!==C().perDay){C().perDay=per;commit()}
+ if(s!==D.til.s||a!==D.til.a){D.til={...D.til,s,a,undo:null,ts:Date.now()};wlog(dkey(),e=>{e.ps={s,a};e.t=0});moved=true;save()}
+ closeSheet();render();toast("Target tilawah tersimpan")};
 function bars(arr,max){max=max||Math.max(1,...arr.map(x=>x[1]));return arr.map(x=>`<div class="col" title="${esc(x[0])}: ${x[1]}"><em>${x[1]}</em><b style="height:${Math.round(x[1]/max*72)}px"></b><span>${esc(x[0])}</span></div>`).join("")}
 
 /* ---------- Habit ---------- */
 const monOf=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(12);return x};
 function streakOf(id){let n=0,d=new Date();if(!(rlog(dkey(d)).h||{})[id])d=addD(d,-1);while((rlog(dkey(d)).h||{})[id]){n++;d=addD(d,-1)}return n}
-function habitHtml(){const hs=C().habits;
- if(E.on)return`<div class="row" style="margin-bottom:12px"><button class="btn sm" data-act="h-add">${ic("plus")} Tambah habit</button></div>`+(hs.map(h=>`<div class="ei"><div class="row"><input type="text" class="sp" value="${esc(h.name)}" placeholder="Nama habit" data-bind="habits|${h.id}|name">${ctl("habits",h.id)}</div>
-  <div class="sw"><span class="sub">Tampilkan di Beranda</span><input type="checkbox" ${h.pin?"checked":""} data-ch="hpin" data-id="${h.id}" style="width:22px;height:22px;accent-color:var(--accd)"></div></div>`).join("")||`<div class="empty">Belum ada habit.</div>`);
- const start=addD(monOf(new Date()),R.tracker.wk*7),days=[...Array(7)].map((_,i)=>addD(start,i)),today=dkey(),ft=dkey();
- const head=`<div></div>${days.map(d=>`<div class="hd ${dkey(d)===today?"today":""}">${DAYS3[d.getDay()]}<br>${d.getDate()}</div>`).join("")}<div class="hd">Seri</div>`;
- const rows=hs.map(h=>`<div class="nm" title="${esc(h.name)}">${esc(h.name)}</div>${days.map(d=>{const k=dkey(d),on=(rlog(k).h||{})[h.id];return`<button class="cell ${on?"on":""} ${k===today?"today":""} ${k>ft?"fut":""}" data-act="hab" data-k="${k}" data-id="${h.id}" aria-label="${esc(h.name)} ${k}" aria-pressed="${on?"true":"false"}">${ic("check")}</button>`}).join("")}<div class="str">${streakOf(h.id)}</div>`).join("");
- return`<section class="card"><div class="row"><button class="ib" style="width:36px;height:36px" data-act="h-wk" data-d="-1" aria-label="Minggu sebelumnya">${ic("left")}</button><div class="sp center" style="font-weight:700">${R.tracker.wk===0?"Minggu ini":`${days[0].getDate()} ${MONN[days[0].getMonth()].slice(0,3)} - ${days[6].getDate()} ${MONN[days[6].getMonth()].slice(0,3)}`}</div><button class="ib" style="width:36px;height:36px" data-act="h-wk" data-d="1" aria-label="Minggu berikutnya">${ic("right")}</button></div>
-  <div class="hg mt">${head}${rows}</div>${hs.length?"":`<div class="empty">Belum ada habit. Tekan Edit untuk menambah.</div>`}<div class="sub mt">Seri = jumlah hari beruntun hingga hari ini.</div></section>`}
-ACT["h-wk"]=t=>{R.tracker.wk=Math.min(0,R.tracker.wk+(+t.dataset.d));render()};
-ACT["h-add"]=()=>{C().habits.push({id:"hb"+uid(),name:"",pin:0});render()};
-CHG.hpin=t=>{const h=C().habits.find(x=>x.id===t.dataset.id);if(h)h.pin=t.checked?1:0};
+/* ---- periode: minggu / bulan / tahun ---- */
+const HP=[["w","Minggu"],["m","Bulan"],["y","Tahun"]];
+const MON3=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function hRange(){const t=R.tracker,now=new Date(),hp=t.hp||"w";
+ if(hp==="m"){const f=new Date(now.getFullYear(),now.getMonth()+(t.hm||0),1,12),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
+  return{hp,lbl:MONN[f.getMonth()]+" "+f.getFullYear(),days:[...Array(n)].map((_,i)=>new Date(f.getFullYear(),f.getMonth(),i+1,12)),y:f.getFullYear(),m:f.getMonth()}}
+ if(hp==="y"){const y=now.getFullYear()+(t.hy||0),days=[];for(let d=new Date(y,0,1,12);d.getFullYear()===y;d=addD(d,1))days.push(d);return{hp,lbl:String(y),days,y}}
+ const st=addD(monOf(now),(t.wk||0)*7),days=[...Array(7)].map((_,i)=>addD(st,i));
+ return{hp,lbl:(t.wk||0)===0?"Minggu ini":`${days[0].getDate()} ${MON3[days[0].getMonth()]} - ${days[6].getDate()} ${MON3[days[6].getMonth()]}`,days}}
+const doneOn=(h,k)=>!!((rlog(k).h||{})[h.id]);
+function habitStats(h){let best=0,run=0,prev=null;
+ const ks=Object.keys(D.logs).filter(k=>(D.logs[k].h||{})[h.id]).sort();
+ for(const k of ks){run=prev&&Math.round((kd(k)-kd(prev))/864e5)===1?run+1:1;if(run>best)best=run;prev=k}
+ return{tot:ks.length,best,cur:streakOf(h.id)}}
+function habitStatHtml(){const hs=C().habits;if(!hs.length)return"";
+ const rg=hRange(),today=dkey(),days=rg.days.filter(d=>dkey(d)<=today);
+ const rows=hs.map(h=>{let n=0;days.forEach(d=>{if(doneOn(h,dkey(d)))n++});return{h,n,p:days.length?Math.round(n/days.length*100):0,s:habitStats(h)}});
+ const all=days.length?Math.round(rows.reduce((a,r)=>a+r.n,0)/(days.length*hs.length)*100):0;
+ const full=days.filter(d=>hs.every(h=>doneOn(h,dkey(d)))).length;
+ return`<section class="card"><h3>Statistik habit</h3><div class="sub" style="margin:-4px 0 10px">${esc(rg.lbl)}</div>
+  <div class="stats" style="margin-bottom:12px"><div class="stat"><div class="v">${all}%</div><div class="l">Habit terpenuhi</div></div><div class="stat"><div class="v">${full} hari</div><div class="l">Semua habit terpenuhi (dari ${days.length} hari)</div></div></div>
+  <div class="hst"><div class="hsh">Habit</div><div class="hsh">Terpenuhi</div><div class="hsh">Seri</div><div class="hsh">Terbaik</div>
+  ${rows.map(r=>`<div class="nm">${esc(r.h.name)}</div><div class="n"><b>${r.n}/${days.length}</b> (${r.p}%)<div class="bar mini"><b style="width:${r.p}%"></b></div></div><div class="n">${r.s.cur}</div><div class="n">${r.s.best}</div>`).join("")}</div>
+  <div class="sub mt2">Seri = hari beruntun hingga hari ini. Terbaik = seri terpanjang yang pernah kamu capai (semua waktu).</div></section>`}
+
+function hCell(h,d,k,today,ft){const on=doneOn(h,k);return`<button class="cell ${on?"on":""} ${k===today?"today":""} ${k>ft?"fut":""}" data-act="hab" data-k="${k}" data-id="${h.id}" aria-label="${esc(h.name)} ${k}" aria-pressed="${on?"true":"false"}">${ic("check")}</button>`}
+function weekTable(hs,rg,today){
+ return`<div class="hg"><div></div>${rg.days.map(d=>`<div class="hd ${dkey(d)===today?"today":""}">${DAYS3[d.getDay()]}<br>${d.getDate()}</div>`).join("")}<div class="hd">Seri</div></div>`+
+ hs.map(h=>`<div class="hg hrw"><button class="nm hlink" data-act="h-info" data-id="${h.id}">${esc(h.name)}</button>${rg.days.map(d=>hCell(h,d,dkey(d),today,today)).join("")}<div class="str">${streakOf(h.id)}</div></div>`).join("")}
+function monthTable(hs,rg,today){const cols=`40px repeat(${hs.length},minmax(26px,1fr))`;
+ return`<div class="hsc"><div class="hmt" style="grid-template-columns:${cols}"><div></div>${hs.map(h=>`<button class="hvn hlink" data-act="h-info" data-id="${h.id}" title="${esc(h.name)}"><span>${esc(h.name)}</span></button>`).join("")}
+ ${rg.days.map(d=>{const k=dkey(d);return`<div class="hdt ${k===today?"today":""} ${d.getDay()===0?"sun":""}">${d.getDate()}<small>${DAYS3[d.getDay()]}</small></div>${hs.map(h=>hCell(h,d,k,today,today)).join("")}`}).join("")}</div></div>`}
+function yearTable(hs,rg,today){const cols=`40px repeat(${hs.length},minmax(26px,1fr))`,cell=(n,t)=>{if(!t)return`<div class="hpc na">-</div>`;const p=Math.round(n/t*100);return`<div class="hpc" style="background:color-mix(in srgb,var(--accd) ${p}%,var(--card));color:${p>55?"#fff":"var(--ink)"}" title="${n} dari ${t} hari">${p}</div>`};
+ const per=hs.map(h=>[...Array(12)].map(()=>({n:0,t:0})));
+ rg.days.forEach(d=>{const k=dkey(d);if(k>today)return;const m=d.getMonth();hs.forEach((h,i)=>{per[i][m].t++;if(doneOn(h,k))per[i][m].n++})});
+ return`<div class="hsc"><div class="hmt" style="grid-template-columns:${cols}"><div></div>${hs.map(h=>`<button class="hvn hlink" data-act="h-info" data-id="${h.id}" title="${esc(h.name)}"><span>${esc(h.name)}</span></button>`).join("")}
+ ${MON3.map((mn,m)=>`<div class="hdt">${mn}</div>${hs.map((h,i)=>cell(per[i][m].n,per[i][m].t)).join("")}`).join("")}
+ <div class="hdt"><b>Total</b></div>${hs.map((h,i)=>{const n=per[i].reduce((a,x)=>a+x.n,0),t=per[i].reduce((a,x)=>a+x.t,0);return cell(n,t)}).join("")}</div></div><div class="sub mt2">Angka = persen hari terpenuhi dalam bulan itu.</div>`}
+function habitHtml(){const hs=C().habits,t=R.tracker,hp=t.hp||"w",rg=hRange(),today=dkey();
+ const add=`<div class="row only-edit flx" style="margin-bottom:12px"><button class="btn sm" data-act="card-new" data-l="habits">${ic("plus")} Tambah habit</button></div>`;
+ const chips=`<div class="chips">${HP.map(x=>`<button class="chip ${hp===x[0]?"on":""}" data-act="h-per" data-p="${x[0]}">${x[1]}</button>`).join("")}</div>`;
+ const off=hp==="w"?t.wk||0:hp==="m"?t.hm||0:t.hy||0;
+ const nav=`<div class="row" style="margin-bottom:12px"><button class="ib" style="width:36px;height:36px" data-act="h-nav" data-d="-1" aria-label="Sebelumnya">${ic("left")}</button><div class="sp center" style="font-weight:700">${esc(rg.lbl)}</div><button class="ib" style="width:36px;height:36px;${off>=0?"opacity:.35;pointer-events:none":""}" data-act="h-nav" data-d="1" aria-label="Berikutnya">${ic("right")}</button></div>`;
+ const body=!hs.length?`<div class="empty">Belum ada habit. Tekan ikon pensil di atas, lalu Tambah habit.</div>`:hp==="w"?weekTable(hs,rg,today):hp==="m"?monthTable(hs,rg,today):yearTable(hs,rg,today);
+ const hint=hs.length?`<div class="sub mt2 center">${hp==="w"?"Seri = hari beruntun hingga hari ini. ":""}Ketuk nama habit untuk melihat penjelasannya.</div>`:"";
+ const manage=`<section class="card only-edit blk"><h3>Kelola habit</h3>${hs.map(h=>`<div class="hman"><b>${esc(h.name||"Tanpa nama")}</b>${ctl("habits",h.id)}</div>`).join("")||`<div class="sub">Belum ada habit.</div>`}</section>`;
+ return add+`<section class="card">${chips}${nav}${body}${hint}</section>`+manage}
+ACT["h-per"]=t=>{R.tracker.hp=t.dataset.p;render()};
+ACT["h-nav"]=t=>{const k=({w:"wk",m:"hm",y:"hy"})[R.tracker.hp||"w"],d=+t.dataset.d;R.tracker[k]=Math.min(0,(R.tracker[k]||0)+d);render()};
+ACT["h-info"]=t=>{const h=C().habits.find(x=>x.id===t.dataset.id);if(!h)return;const st=habitStats(h),dsc=hdesc(h);
+ openSheet(`<h3>${esc(h.name)}</h3><div class="${dsc?"":"sub"}" style="margin:6px 0 12px;line-height:1.5">${dsc?esc(dsc):"Belum ada penjelasan. Tambahkan lewat mode ubah (ikon pensil di atas)."}</div>
+  <div class="stats"><div class="stat"><div class="v">${st.cur}</div><div class="l">Seri saat ini (hari)</div></div><div class="stat"><div class="v">${st.best}</div><div class="l">Seri terbaik (hari)</div></div></div>
+  <div class="sub mt2">Total ${st.tot} hari tercatat.</div>
+  <div class="row gap mt">${E.show?`<button class="btn sp" data-act="card-edit" data-l="habits" data-id="${h.id}">${ic("pencil")} Ubah</button>`:""}<button class="btn pri sp" data-act="sheet-x">Tutup</button></div>`)};
+CARDNEW.habits=()=>({id:"hb"+uid(),name:"",pin:0,d:""});
+FORMS.habits=h=>`<label class="f">Nama habit</label><input type="text" value="${esc(h.name)}" placeholder="Misalnya: Sholat Dhuha" data-bind="habits|${h.id}|name">
+ <label class="f">Penjelasan singkat (apa itu habit ini)</label><textarea placeholder="Tulis penjelasan atau catatan sendiri" data-bind="habits|${h.id}|d">${esc(h.d||"")}</textarea>
+ <div class="sw mt"><span>Tampilkan di Beranda</span><input type="checkbox" ${h.pin?"checked":""} data-ch="hpin" style="width:22px;height:22px;accent-color:var(--accd)"></div>`;
+CHG.hpin=t=>{if(E.card)E.card.item.pin=t.checked?1:0};
 
 /* ---------- Puasa ---------- */
 const pname=id=>(PUASA.find(p=>p.id===id)||{n:id}).n;
@@ -774,12 +947,13 @@ function puasaHtml(){const pm=R.tracker.pm,now=new Date(),first=new Date(now.get
   <div class="cal mt">${["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="dh">${x}</div>`).join("")}${cells}</div>
   <div class="sub mt">Angka kecil = tanggal hijriah. Garis putus = hari yang disunnahkan. Kotak penuh = kamu berpuasa. Arsiran = hari terlarang puasa. Ketuk tanggal untuk mencatat.</div>
   ${Object.keys(cnt).length?`<div class="hchips mt">${Object.keys(cnt).map(k=>`<span class="pill">${pname(k)}: ${cnt[k]}</span>`).join("")}</div>`:""}</section>
- <section class="card ${E.on?"ed":""}"><h3>Qadha puasa</h3>
-  <div class="only-edit blk"><label class="f">Jumlah hutang puasa (hari)</label><input type="number" min="0" value="${debt}" data-in="qdebt"></div>
-  <div class="no-edit">${debt?`<div class="row"><span class="sp">Sudah diqadha</span><b>${allQ} dari ${debt} hari</b></div><div class="bar mt2"><b style="width:${Math.min(100,Math.round(allQ/debt*100))}%"></b></div><div class="sub mt2">Sisa ${left} hari</div>`:`<div class="sub">Atur jumlah hutang puasa lewat tombol Edit. Setiap hari yang kamu tandai Qadha akan dihitung otomatis.</div>`}</div></section>
+ <section class="card"><div class="row"><h3 class="sp">Qadha puasa</h3><button class="btn sm only-edit" data-act="qadha-edit">${ic("pencil")} Ubah</button></div>
+  <div>${debt?`<div class="row"><span class="sp">Sudah diqadha</span><b>${allQ} dari ${debt} hari</b></div><div class="bar mt2"><b style="width:${Math.min(100,Math.round(allQ/debt*100))}%"></b></div><div class="sub mt2">Sisa ${left} hari</div>`:`<div class="sub">Atur jumlah hutang puasa lewat ikon pensil di atas, lalu tekan Ubah di kartu ini. Setiap hari yang kamu tandai Qadha akan dihitung otomatis.</div>`}</div></section>
  ${upn.length?`<section class="card"><h3>Puasa sunnah terdekat</h3>${upn.map(u=>`<div class="row" style="padding:6px 0;border-bottom:1.5px dashed var(--b2)"><div class="sp"><b>${u.lb}</b><div class="sub">${fmtLong(u.dt)} · ${u.h.d} ${HIJN[u.h.m-1]}</div></div><span class="pill">${u.i} hari lagi</span></div>`).join("")}<div class="sub mt2">Senin dan Kamis tidak dicantumkan karena berulang tiap pekan.</div></section>`:""}`}
 ACT.pm=t=>{R.tracker.pm+=+t.dataset.d;render()};
-INP.qdebt=t=>{C().qadhaDebt=Math.max(0,+t.value||0)};
+ACT["qadha-edit"]=()=>openSheet(`<h3>Hutang puasa (qadha)</h3><label class="f">Jumlah hutang puasa (hari)</label><input type="number" min="0" value="${+C().qadhaDebt||0}" id="qd">
+ <div class="row gap mt"><button class="btn ghost sp" data-act="sheet-x">Batal</button><button class="btn pri sp" data-act="qadha-ok">Simpan</button></div>`);
+ACT["qadha-ok"]=()=>{C().qadhaDebt=Math.max(0,+$("#qd").value||0);commit();closeSheet();render();toast("Tersimpan")};
 function fSheet(k){const dt=kd(k),info=puasaInfo(dt),f=rlog(k).f||[];
  openSheet(`<h3>${fmtLong(dt)}</h3><div class="sub">${hijriStr(dt)}</div>
   ${info.haram?`<div class="note err mt">Hari ini ${info.haram}. Pada hari ini tidak disunnahkan atau dilarang berpuasa.</div>`:`<div class="hchips mt">${PUASA.map(p=>`<button class="hchip ${f.includes(p.id)?"on":""}" data-act="f-toggle" data-k="${k}" data-t="${p.id}"><i></i>${p.n}${info.sug.includes(p.id)?" (disarankan)":""}</button>`).join("")}</div>
@@ -794,22 +968,22 @@ const hName=h=>segLabel({s:h.s,from:h.from,to:h.to});
 function daysAgo(k){if(!k)return null;return Math.round((kd(dkey())-kd(k))/864e5)}
 function hafalanHtml(){const hs=C().hafalan,groups={};hs.forEach(h=>{(groups[h.group||"Surat pilihan"]=groups[h.group||"Surat pilihan"]||[]).push(h)});
  let tot=0,got=0,full=0;hs.forEach(h=>{tot+=hLen(h);const n=Math.min(hLen(h),hProg(h.id).n);got+=n;if(n>=hLen(h))full++});
- const add=E.on?`<div class="row" style="margin-bottom:12px"><button class="btn sm" data-act="h-addsheet" data-m="juz">${ic("plus")} Tambah target hafalan</button></div>`:"";
+ const add=`<div class="row only-edit flx" style="margin-bottom:12px"><button class="btn sm" data-act="h-addsheet" data-m="juz">${ic("plus")} Tambah target hafalan</button></div>`;
  const head=hs.length?`<section class="card"><div class="row"><h3 class="sp">Progres hafalan</h3><span class="sub">${full} dari ${hs.length} target hafal</span></div><div class="bar"><b style="width:${tot?Math.round(got/tot*100):0}%"></b></div><div class="sub mt2">${got} dari ${tot} ayat (${tot?Math.round(got/tot*100):0}%)</div></section>`:"";
  const body=Object.keys(groups).map(g=>{const arr=groups[g];let gt=0,gg=0;arr.forEach(h=>{gt+=hLen(h);gg+=Math.min(hLen(h),hProg(h.id).n)});
   return`<section class="card"><div class="row"><h3 class="sp">${esc(g)}</h3><span class="sub">${gg}/${gt} ayat</span><button class="btn sm danger only-edit" data-act="h-delg" data-g="${esc(g)}">${ic("trash")}</button></div><div class="bar" style="margin-bottom:10px"><b style="width:${gt?Math.round(gg/gt*100):0}%"></b></div>
    ${arr.map(h=>{const p=hProg(h.id),n=Math.min(hLen(h),p.n),st=n>=hLen(h)?"Hafal":n>0?"Sedang":"Belum",ago=daysAgo(p.last),op=R.tracker.open===h.id;
     return`<div class="item" style="flex-wrap:wrap" role="button" tabindex="0" data-act="h-open" data-id="${h.id}"><span class="badge sm"><span>${h.s}</span></span><span class="sp"><div class="t">${esc(hName(h))}</div><div class="s">${n}/${hLen(h)} ayat${p.last?" · murajaah "+(ago===0?"hari ini":ago+" hari lalu"):""}</div></span>
      <span class="pill ${st==="Hafal"?"ok":""}">${st}</span>${n>0&&(!p.last||ago>7)?`<span class="pill warn">perlu murajaah</span>`:""}<button class="ib only-edit" style="width:34px;height:34px;border-width:1.5px" data-act="h-del" data-id="${h.id}" aria-label="Hapus">${ic("trash")}</button>
-     ${op&&!E.on?`<div style="width:100%" data-stop="1"><input type="range" min="0" max="${hLen(h)}" value="${n}" data-in="hrange" data-ch="hrange" data-id="${h.id}" aria-label="Ayat terhafal"><div class="row wrap gap mt2"><b id="hv">${n}/${hLen(h)}</b><span class="sp"></span><button class="btn sm" data-act="h-all" data-id="${h.id}">Hafal semua</button><button class="btn sm pri" data-act="h-mur" data-id="${h.id}">Murajaah hari ini</button></div></div>`:""}</div>`}).join("")}</section>`}).join("");
- return add+head+(body||`<div class="empty">Belum ada target hafalan.<br>Tekan Edit, lalu tambahkan satu juz sekaligus (misalnya Juz 30) atau surat satu per satu.</div>`)+`<p class="sub center">Ketuk satu surat untuk mengatur ayat yang sudah dihafal.</p>`}
-ACT["h-open"]=(t,e)=>{if(E.on||(e&&e.target.closest("[data-stop]")))return;const id=t.dataset.id;R.tracker.open=R.tracker.open===id?null:id;render()};
+     ${op&&!E.show?`<div style="width:100%" data-stop="1"><input type="range" min="0" max="${hLen(h)}" value="${n}" data-in="hrange" data-ch="hrange" data-id="${h.id}" aria-label="Ayat terhafal"><div class="row wrap gap mt2"><b id="hv">${n}/${hLen(h)}</b><span class="sp"></span><button class="btn sm" data-act="h-all" data-id="${h.id}">Hafal semua</button><button class="btn sm pri" data-act="h-mur" data-id="${h.id}">Murajaah hari ini</button></div></div>`:""}</div>`}).join("")}</section>`}).join("");
+ return add+head+(body||`<div class="empty">Belum ada target hafalan.<br>Tekan ikon pensil di atas, lalu tambahkan satu juz sekaligus (misalnya Juz 30) atau surat satu per satu.</div>`)+`<p class="sub center">Ketuk satu surat untuk mengatur ayat yang sudah dihafal.</p>`}
+ACT["h-open"]=(t,e)=>{if(E.show||(e&&e.target.closest("[data-stop]")))return;const id=t.dataset.id;R.tracker.open=R.tracker.open===id?null:id;render()};
 INP.hrange=t=>{const id=t.dataset.id,h=D.content.hafalan.find(x=>x.id===id);if(!h)return;const p=D.prog[id]||{n:0,last:""};D.prog[id]={...p,n:+t.value,ts:Date.now()};save();const v=$("#hv");if(v)v.textContent=t.value+"/"+hLen(h)};
 CHG.hrange=()=>render();
 ACT["h-all"]=t=>{const h=D.content.hafalan.find(x=>x.id===t.dataset.id);D.prog[h.id]={...hProg(h.id),n:hLen(h),last:dkey(),ts:Date.now()};save();render()};
 ACT["h-mur"]=t=>{const id=t.dataset.id;D.prog[id]={...hProg(id),last:dkey(),ts:Date.now()};save();toast("Murajaah dicatat");render()};
-ACT["h-del"]=t=>{const id=t.dataset.id;const a=C().hafalan,i=a.findIndex(x=>x.id===id);if(i>=0)a.splice(i,1);render()};
-ACT["h-delg"]=t=>{const g=t.dataset.g;C().hafalan=C().hafalan.filter(h=>(h.group||"Surat pilihan")!==g);render()};
+ACT["h-del"]=t=>{const id=t.dataset.id;ask("Hapus target hafalan ini?","Hapus",()=>{C().hafalan=C().hafalan.filter(x=>x.id!==id);commit();render()})};
+ACT["h-delg"]=t=>{const g=t.dataset.g;ask("Hapus semua target di grup ini?","Hapus",()=>{C().hafalan=C().hafalan.filter(h=>(h.group||"Surat pilihan")!==g);commit();render()})};
 function hSheet(m){const body=m==="juz"?`<label class="f">Pilih juz</label><select id="hj">${JUZ.map((j,i)=>`<option value="${i+1}" ${i===29?"selected":""}>Juz ${i+1}</option>`).join("")}</select><div class="note mt" id="hprev"></div><button class="btn pri mt" style="width:100%" data-act="h-add-juz">Tambahkan seluruh juz</button>`:
   `<label class="f">Surat</label><select id="hs">${SURAH.map((n,i)=>`<option value="${i+1}">${i+1}. ${n} (${AYAH[i]} ayat)</option>`).join("")}</select><div class="row gap"><div class="sp"><label class="f">Dari ayat</label><input type="number" id="hf" min="1" value="1"></div><div class="sp"><label class="f">Sampai ayat</label><input type="number" id="ht" min="1" value="7"></div></div><button class="btn pri mt" style="width:100%" data-act="h-add-surat">Tambahkan</button>`;
  openSheet(`<h3>Tambah target hafalan</h3><div class="chips"><button class="chip ${m==="juz"?"on":""}" data-act="h-addsheet" data-m="juz">Per juz</button><button class="chip ${m==="surat"?"on":""}" data-act="h-addsheet" data-m="surat">Per surat</button></div>${body}`);
@@ -817,9 +991,9 @@ function hSheet(m){const body=m==="juz"?`<label class="f">Pilih juz</label><sele
  else{const s=$("#hs");s.onchange=()=>{$("#hf").value=1;$("#ht").value=AYAH[+s.value-1]};s.onchange()}}
 ACT["h-addsheet"]=t=>hSheet(t.dataset.m);
 const hHas=(s,f,t)=>C().hafalan.some(h=>h.s===s&&h.from===f&&h.to===t);
-ACT["h-add-juz"]=()=>{const j=+$("#hj").value;let n=0;for(const g of juzSegs(j)){if(!hHas(g.s,g.from,g.to)){C().hafalan.push({id:"h"+uid(),s:g.s,from:g.from,to:g.to,group:"Juz "+j});n++}}closeSheet();render();toast(n?n+" bagian ditambahkan":"Juz ini sudah ada di daftar")};
+ACT["h-add-juz"]=()=>{const j=+$("#hj").value;let n=0;for(const g of juzSegs(j)){if(!hHas(g.s,g.from,g.to)){C().hafalan.push({id:"h"+uid(),s:g.s,from:g.from,to:g.to,group:"Juz "+j});n++}}if(n)commit();closeSheet();render();toast(n?n+" bagian ditambahkan":"Juz ini sudah ada di daftar")};
 ACT["h-add-surat"]=()=>{const s=+$("#hs").value,max=AYAH[s-1],f=Math.min(max,Math.max(1,+$("#hf").value||1)),t=Math.min(max,Math.max(f,+$("#ht").value||f));
- if(hHas(s,f,t)){toast("Sudah ada di daftar");return}C().hafalan.push({id:"h"+uid(),s,from:f,to:t,group:""});closeSheet();render()};
+ if(hHas(s,f,t)){toast("Sudah ada di daftar");return}C().hafalan.push({id:"h"+uid(),s,from:f,to:t,group:""});commit();closeSheet();render()};
 
 /* ---------- Statistik ---------- */
 function statHtml(){const now=new Date(),sum=k=>(rlog(k).p||[]).reduce((a,b)=>a+b,0);
@@ -859,7 +1033,7 @@ VIEWS.settings={html(){const s=S();
  <section class="card"><h3>Latar belakang</h3><div class="sgrid">${BGS.map(b=>swatchBtn("set-bg",b[0],b[1],s.bg===b[0],"","bgs-"+b[0])).join("")}</div></section>
  <section class="card"><h3>Ukuran & bentuk</h3><label class="f">Ukuran huruf</label><div class="chips">${[["s","Kecil"],["m","Sedang"],["l","Besar"]].map(o=>`<button class="chip ${s.fs===o[0]?"on":""}" data-act="set-fs" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>
   <label class="f">Sudut kartu</label><div class="chips">${[["s","Tegas"],["m","Lembut"],["l","Bulat"]].map(o=>`<button class="chip ${s.rad===o[0]?"on":""}" data-act="set-rad" data-v="${o[0]}">${o[1]}</button>`).join("")}</div></section>
- <section class="card"><h3>Bacaan Quran</h3><div class="sw"><span>Tampilkan latin</span><button class="tg ${s.latin?"on":""}" data-act="tg2" data-k="latin" aria-label="latin"></button></div>
+ <section class="card"><h3>Bacaan Quran</h3><div class="sw"><span>Warna tajwid</span><button class="tg ${tjOn()?"on":""}" data-act="tgj2" aria-label="tajwid"></button></div><div class="sw"><span>Tampilkan latin</span><button class="tg ${s.latin?"on":""}" data-act="tg2" data-k="latin" aria-label="latin"></button></div>
   <div class="sw"><span>Tampilkan terjemahan</span><button class="tg ${s.terj?"on":""}" data-act="tg2" data-k="terj" aria-label="terjemahan"></button></div>
   <label class="f">Ukuran huruf Arab: <span id="arv">${s.arab}</span></label><input type="range" min="22" max="46" value="${s.arab}" data-in="arab2">
   <div class="mt"><button class="btn" data-act="dl-all">Unduh seluruh Quran untuk offline</button><div class="sub mt2" id="dlst">Bagian yang pernah dibuka sudah tersimpan otomatis di perangkat.</div></div></section>
@@ -868,16 +1042,17 @@ VIEWS.settings={html(){const s=S();
  <section class="card"><h3>Sinkron antar perangkat</h3><div id="sync-box">${syncHtml()}</div></section>
  <section class="card"><h3>Cadangan data</h3><div class="row gap wrap"><button class="btn" data-act="exp">Unduh cadangan</button><label class="btn" style="cursor:pointer">Pulihkan dari file<input type="file" accept="application/json,.json" data-ch="imp" hidden></label></div>
   <div class="mt"><button class="btn danger sm" data-act="reset-all">Hapus semua data di perangkat ini</button></div></section>
- <p class="sub center">Deenly versi 1.0</p>`}};
+ <p class="sub center">Deenly versi 1.5 (dibuat 20/12 13:17)</p>`}};
 Object.assign(ACT,{
  "set-theme":t=>{setSet("theme",t.dataset.v);render()},"set-bg":t=>{setSet("bg",t.dataset.v);render()},
  "set-fs":t=>{setSet("fs",t.dataset.v);render()},"set-rad":t=>{setSet("rad",t.dataset.v);render()},
  "set-reset":t=>{setSet(t.dataset.k,"");render()},
+ tgj2:t=>{setSet("tajwid",!tjOn());t.classList.toggle("on")},
  tg2:t=>{setSet(t.dataset.k,!S()[t.dataset.k]);t.classList.toggle("on")},
  hij:t=>{setSet("hijri",Math.max(-2,Math.min(2,S().hijri+(+t.dataset.d))));render()},
  exp:()=>{download(`deenly-cadangan-${dkey()}.json`,JSON.stringify(D));toast("Cadangan diunduh")},
  "reset-all":()=>ask("Hapus semua data Deenly di perangkat ini? Jika sinkron aktif, data dari cloud akan muncul lagi.","Hapus",()=>{D=defaultData();D.contentAt=D.settingsAt=Date.now();save();applyTheme();render(true)}),
- "dl-all":async()=>{const el=$("#dlst");let n=0,done=0,fail=0;const next=async()=>{while(n<114&&fail<4){const s=++n;try{await getSurah(s)}catch(e){fail++}done++;if(el)el.textContent=`Mengunduh ${Math.min(done,114)} dari 114 surat...`}};
+ "dl-all":async()=>{const el=$("#dlst");let n=0,done=0,fail=0;const next=async()=>{while(n<114&&fail<4){const s=++n;try{await getSurah(s)}catch(e){fail++}if(tjOn()){try{await getTajwid(s)}catch(e){}}done++;if(el)el.textContent=`Mengunduh ${Math.min(done,114)} dari 114 surat...`}};
   await Promise.all([next(),next(),next()]);if(el)el.textContent=fail>=4?"Gagal. Cek koneksi internet lalu coba lagi.":"Selesai. Seluruh Quran tersimpan di perangkat."}
 });
 INP.accent=t=>setSet("accent",t.value);INP.bgcol=t=>setSet("bgcol",t.value);
@@ -900,7 +1075,7 @@ const Sync={user:null,st:"",ready:false,timer:null,
    this.st="Tersinkron "+hm(new Date().getHours()*60+new Date().getMinutes());this.ui()},
    err=>{this.st=err.code==="permission-denied"?"Akses ditolak. Cek aturan (rules) Firestore.":"Sinkron gagal: "+(err.code||err.message);this.ui()})},
  unlisten(){if(this.unsub){this.unsub();this.unsub=null}},
- applyRemote(r){const m=mergeData(D,r);if(stable(m)!==stable(D)){D=m;saveLocal();applyTheme();const ae=document.activeElement;if(!E.on&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
+ applyRemote(r){const m=mergeData(D,r);if(stable(m)!==stable(D)){D=m;saveLocal();applyTheme();const ae=document.activeElement;if(!E.card&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
   if(stable(m)!==stable(r))this.push()},
  queue(){if(!this.user||!this.ready)return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),1500)},
  push(){if(!this.user||!this.ready)return;this.m.setDoc(this.ref(),{json:JSON.stringify(D),t:Date.now()}).then(()=>{this.st="Tersinkron "+hm(new Date().getHours()*60+new Date().getMinutes());this.ui()}).catch(e=>{this.st="Gagal kirim: "+(e.code||e.message);this.ui()})},
