@@ -88,7 +88,7 @@ h2{font-size:1.25rem}h3{font-size:1.05rem}
 .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--accs);border:1.5px solid var(--b2)}
 .pill.ok{background:var(--pop1)}.pill.warn{background:var(--pop2)}
 /* inputs */
-input[type=text],input[type=number],input[type=email],input[type=password],input[type=search],textarea,select{width:100%;font:500 .95rem var(--font);color:var(--ink);background:#fff9;border:2px solid var(--b2);border-radius:14px;padding:9px 12px;outline:none}
+input[type=text],input[type=number],input[type=email],input[type=password],input[type=search],input[type=time],textarea,select{width:100%;font:500 .95rem var(--font);color:var(--ink);background:#fff9;border:2px solid var(--b2);border-radius:14px;padding:9px 12px;outline:none}
 textarea{resize:vertical;min-height:70px}
 input:focus,textarea:focus,select:focus{border-color:var(--accd)}
 input[type=range]{width:100%;accent-color:var(--accd)}
@@ -251,6 +251,8 @@ details.pn[open]{border-color:var(--line)}
 #toast .tbtn{margin-left:10px;background:none;border:0;color:var(--pop1);font:700 inherit var(--font);text-decoration:underline;cursor:pointer;padding:0}
 .ib.mkd{background:var(--accd);border-color:var(--accd);color:#fff}
 
+.pb{font-size:.93rem;line-height:1.5}.pb p{margin:6px 0}.pb h5{margin:12px 0 2px;font-size:.9rem;color:var(--accd)}.pb ol,.pb ul{margin:4px 0 8px;padding-left:30px}.pb li{margin:5px 0;padding-left:2px}.pb li::marker{color:var(--accd);font-weight:700}
+
 .badge svg{width:15px;height:15px}
 
 </style>
@@ -310,33 +312,56 @@ const SEED_HABITS_OBJ=SEED_HABITS.map((x,i)=>{SEED_HD["hb"+i]=x[2];return{id:"hb
 const hdesc=h=>h.d!==undefined?h.d:(SEED_HD[h.id]||"");
 
 const SEED_PANDUAN=[
- {id:"pd-tahajud",cat:"Sholat",title:"Sholat Tahajud",ar:"أُصَلِّي سُنَّةَ التَّهَجُّدِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",lat:"Ushalli sunnatat tahajjudi rak'ataini lillaahi ta'aalaa.",idn:"Aku niat sholat sunnah tahajud dua rakaat karena Allah Ta'ala.",body:"Waktu: setelah bangun dari tidur malam (setelah sholat Isya), terbaik di sepertiga malam terakhir sampai sebelum Subuh.\nJumlah: minimal 2 rakaat, salam setiap 2 rakaat (umumnya sampai 8-12 rakaat).\nCara: niat, takbiratul ihram, baca Al-Fatihah dan surat pendek, lalu sholat seperti biasa. Tutup dengan sholat Witir bila belum.\nSetelah sholat, perbanyak doa dan istighfar.",src:"Contoh awal. Silakan cek ulang dengan guru atau kitab yang kamu pakai."},
- {id:"pd-dhuha",cat:"Sholat",title:"Sholat Dhuha",ar:"أُصَلِّي سُنَّةَ الضُّحَى رَكْعَتَيْنِ لِلَّهِ تَعَالَى",lat:"Ushalli sunnatadh-dhuhaa rak'ataini lillaahi ta'aalaa.",idn:"Aku niat sholat sunnah dhuha dua rakaat karena Allah Ta'ala.",body:"Waktu: sekitar 15-20 menit setelah matahari terbit sampai sebelum masuk waktu Dzuhur. Waktu paling utama saat matahari sudah mulai panas (kira-kira seperempat siang, sekitar jam 9 pagi).\nJumlah: minimal 2 rakaat, boleh 4, 6, atau 8 rakaat, salam setiap 2 rakaat.",src:"Contoh awal. Silakan cek ulang dengan guru atau kitab yang kamu pakai."},
- {id:"pd-witir",cat:"Sholat",title:"Sholat Witir",ar:"أُصَلِّي سُنَّةً مِنَ الْوِتْرِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",lat:"Ushalli sunnatan minal witri rak'ataini lillaahi ta'aalaa.",idn:"Aku niat sholat sunnah witir dua rakaat karena Allah Ta'ala. (Untuk 1 rakaat, ganti \"rak'ataini\" menjadi \"rak'atan\".)",body:"Waktu: setelah sholat Isya sampai sebelum Subuh.\nJumlah: rakaat ganjil, paling sedikit 1 rakaat. Boleh 3, 5, 7, dan seterusnya. Penutup sholat malam.",src:"Contoh awal. Silakan cek ulang dengan guru atau kitab yang kamu pakai."}
+ {id:"pd-tahajud",cat:"Sholat",title:"Sholat Tahajud",ar:"أُصَلِّي سُنَّةَ التَّهَجُّدِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",lat:"Ushalli sunnatat tahajjudi rak'ataini lillaahi ta'aalaa.",idn:"Aku niat sholat sunnah tahajud dua rakaat karena Allah Ta'ala.",body:"Waktu: setelah bangun dari tidur malam, terbaik di sepertiga malam terakhir sampai sebelum Subuh.\nJumlah: minimal 2 rakaat, salam setiap 2 rakaat (umumnya sampai 8-12 rakaat).\n\nLangkah:\n1. Tidur dulu sebentar setelah sholat Isya, lalu bangun di malam hari.\n2. Berwudhu.\n3. Niat sholat tahajud (lafaz di atas boleh dibaca).\n4. Takbiratul ihram, lalu baca doa iftitah.\n5. Baca Al-Fatihah dan surat atau ayat Al-Quran.\n6. Rukuk, i'tidal, sujud, duduk di antara dua sujud, sujud kedua.\n7. Berdiri untuk rakaat kedua dan lakukan seperti rakaat pertama.\n8. Tahiyat akhir, lalu salam. Ulangi per 2 rakaat bila ingin menambah.\n9. Tutup dengan sholat Witir bila belum.\n10. Berdoa dan perbanyak istighfar.",src:"Contoh awal. Silakan cek ulang dengan guru atau kitab yang kamu pakai."},
+ {id:"pd-dhuha",cat:"Sholat",title:"Sholat Dhuha",ar:"أُصَلِّي سُنَّةَ الضُّحَى رَكْعَتَيْنِ لِلَّهِ تَعَالَى",lat:"Ushalli sunnatadh-dhuhaa rak'ataini lillaahi ta'aalaa.",idn:"Aku niat sholat sunnah dhuha dua rakaat karena Allah Ta'ala.",body:"Waktu: sekitar 15-20 menit setelah matahari terbit sampai sebelum masuk waktu Dzuhur. Waktu paling utama saat matahari sudah mulai panas (kira-kira seperempat siang, sekitar jam 9 pagi).\nJumlah: minimal 2 rakaat, boleh 4, 6, atau 8 rakaat, salam setiap 2 rakaat.\n\nLangkah:\n1. Berwudhu.\n2. Niat sholat dhuha (lafaz di atas boleh dibaca).\n3. Takbiratul ihram, lalu baca doa iftitah.\n4. Baca Al-Fatihah dan surat pendek.\n5. Rukuk, i'tidal, sujud, duduk di antara dua sujud, sujud kedua.\n6. Berdiri untuk rakaat kedua dan lakukan seperti rakaat pertama.\n7. Tahiyat akhir, lalu salam.\n8. Ulangi per 2 rakaat bila ingin menambah jumlah rakaat.\n9. Berdoa memohon rezeki dan keberkahan.",src:"Contoh awal. Silakan cek ulang dengan guru atau kitab yang kamu pakai."},
+ {id:"pd-witir",cat:"Sholat",title:"Sholat Witir",ar:"أُصَلِّي سُنَّةً مِنَ الْوِتْرِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",lat:"Ushalli sunnatan minal witri rak'ataini lillaahi ta'aalaa.",idn:"Aku niat sholat sunnah witir dua rakaat karena Allah Ta'ala. (Untuk 1 rakaat, ganti \"rak'ataini\" menjadi \"rak'atan\".)",body:"Waktu: setelah sholat Isya sampai sebelum Subuh.\nJumlah: rakaat ganjil, paling sedikit 1 rakaat. Boleh 3, 5, 7, dan seterusnya. Penutup sholat malam.\n\nLangkah (contoh 3 rakaat):\n1. Berwudhu.\n2. Niat sholat witir 2 rakaat, lalu sholat seperti biasa dan salam.\n3. Berdiri lagi, niat sholat witir 1 rakaat (\"rak'atan\").\n4. Baca Al-Fatihah dan surat pendek.\n5. Rukuk, i'tidal, sujud, duduk di antara dua sujud, sujud kedua.\n6. Tahiyat akhir, lalu salam.\n7. Baca \"Subhaanal malikil qudduus\" tiga kali, lalu berdoa.\n\nBoleh juga langsung 3 rakaat dengan satu salam.",src:"Contoh awal. Silakan cek ulang dengan guru atau kitab yang kamu pakai."}
 ];
 
+/* Al-Ma'tsurat Sugra: urutan dan jumlah bacaan sama untuk pagi & petang (bagian yang berbeda dipisah). Ayat Al-Quran diambil otomatis dari Quran. */
+const _Z=(id,t,n,ar,lat,idn,src,g)=>({id,t,g:g||"both",n,ar,lat,idn,...(src?{src}:{})});
+const _R=(id,t,n,s,f,to)=>({id,t,g:"both",n,ref:{s,from:f,to}});
 const SEED_DZIKIR=[
- {id:"z-kursi",t:"Ayat Kursi",g:"both",n:1,ref:{s:2,from:255,to:255}},
- {id:"z-ikhlas",t:"Al-Ikhlas",g:"both",n:3,ref:{s:112,from:1,to:4}},
- {id:"z-falaq",t:"Al-Falaq",g:"both",n:3,ref:{s:113,from:1,to:5}},
- {id:"z-nas",t:"An-Nas",g:"both",n:3,ref:{s:114,from:1,to:6}},
- {id:"z-sayyid",t:"Sayyidul Istighfar",g:"both",n:1,ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",lat:"Allahumma anta rabbii laa ilaaha illaa anta, khalaqtanii wa ana 'abduka, wa ana 'alaa 'ahdika wa wa'dika mastatha'tu, a'uudzu bika min syarri maa shana'tu, abuu-u laka bini'matika 'alayya, wa abuu-u bidzanbii faghfirlii, fa innahu laa yaghfirudz-dzunuuba illaa anta.",idn:"Ya Allah, Engkau Tuhanku, tiada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku berada di atas perjanjian dan janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan yang aku perbuat. Aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku, maka ampunilah aku, sebab tidak ada yang mengampuni dosa selain Engkau.",src:"HR. Bukhari"},
- {id:"z-bism",t:"Perlindungan dengan nama Allah",g:"both",n:3,ar:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",lat:"Bismillaahilladzii laa yadhurru ma'asmihii syai-un fil ardhi wa laa fis samaa-i wa huwas samii'ul 'aliim.",idn:"Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi maupun di langit yang dapat membahayakan, dan Dia Maha Mendengar lagi Maha Mengetahui.",src:"HR. Abu Dawud, Tirmidzi"},
- {id:"z-ridha",t:"Ridha Allah, Islam, dan Nabi",g:"both",n:3,ar:"رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا",lat:"Radhiitu billaahi rabbaa, wa bil islaami diinaa, wa bi muhammadin nabiyyaa.",idn:"Aku ridha Allah sebagai Rabb, Islam sebagai agama, dan Muhammad sebagai nabi.",src:"HR. Abu Dawud, Tirmidzi"},
- {id:"z-hasbi",t:"Hasbiyallah",g:"both",n:7,ref:{s:9,from:129,to:129},src:"Penggalan QS. At-Taubah: 129"},
- {id:"z-tasbih",t:"Tasbih dan tahmid",g:"both",n:100,ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",lat:"Subhaanallaahi wa bihamdih.",idn:"Mahasuci Allah dan segala puji bagi-Nya.",src:"HR. Muslim"},
- {id:"z-tahlil",t:"Tahlil",g:"both",n:10,ar:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",lat:"Laa ilaaha illallaahu wahdahu laa syariika lah, lahul mulku wa lahul hamdu wa huwa 'alaa kulli syai-in qadiir.",idn:"Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan segala puji, dan Dia Mahakuasa atas segala sesuatu.",src:"HR. Muslim, Abu Dawud"},
- {id:"z-istighfar",t:"Istighfar",g:"both",n:100,ar:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",lat:"Astaghfirullaah wa atuubu ilaih.",idn:"Aku memohon ampun kepada Allah dan bertaubat kepada-Nya.",src:"HR. Muslim"},
- {id:"z-taammat",t:"Berlindung dengan kalimat Allah",g:"petang",n:3,ar:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",lat:"A'uudzu bikalimaatillaahit-taammaati min syarri maa khalaq.",idn:"Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan makhluk yang Dia ciptakan.",src:"HR. Muslim"},
- /* bagian Al-Quran dari Al-Ma'tsurat (teks diambil otomatis dari Al-Quran) */
- {id:"m-fatihah",t:"Al-Fatihah",g:"matsurat",n:1,ref:{s:1,from:1,to:7}},
- {id:"m-baq1",t:"Al-Baqarah 1-5",g:"matsurat",n:1,ref:{s:2,from:1,to:5}},
- {id:"m-baq255",t:"Al-Baqarah 255-257",g:"matsurat",n:1,ref:{s:2,from:255,to:257}},
- {id:"m-baq284",t:"Al-Baqarah 284-286",g:"matsurat",n:1,ref:{s:2,from:284,to:286}},
- {id:"m-ikhlas",t:"Al-Ikhlas",g:"matsurat",n:3,ref:{s:112,from:1,to:4}},
- {id:"m-falaq",t:"Al-Falaq",g:"matsurat",n:3,ref:{s:113,from:1,to:5}},
- {id:"m-nas",t:"An-Nas",g:"matsurat",n:3,ref:{s:114,from:1,to:6}}
+ _Z("m01","Ta'awudz",1,"أَعُوذُ بِاللَّهِ السَّمِيعِ الْعَلِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ","A'uudzu billaahis-samii'il-'aliimi minasy-syaithaanir-rajiim.","Aku berlindung kepada Allah Yang Maha Mendengar lagi Maha Mengetahui dari setan yang terkutuk."),
+ _R("m02","QS. Al-Fatihah 1-7",1,1,1,7),
+ _R("m03","QS. Al-Baqarah 1-5",1,2,1,5),
+ _R("m04","QS. Al-Baqarah 255-257",1,2,255,257),
+ _R("m05","QS. Al-Baqarah 284-286",1,2,284,286),
+ _R("m06","QS. Al-Ikhlas 1-4",3,112,1,4),
+ _R("m07","QS. Al-Falaq 1-5",3,113,1,5),
+ _R("m08","QS. An-Nas 1-6",3,114,1,6),
+ _Z("m09p","Dzikir: pagi hari milik Allah",3,"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","Ashbahnaa wa ashbahal-mulku lillaah, walhamdu lillaah, laa ilaaha illallaahu wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli syai-in qadiir. Rabbi as-aluka khaira maa fii haadzal-yaumi wa khaira maa ba'dah, wa a'uudzu bika min syarri maa fii haadzal-yaumi wa syarri maa ba'dah. Rabbi a'uudzu bika minal-kasali wa suu-il-kibar. Rabbi a'uudzu bika min 'adzaabin fin-naar wa 'adzaabin fil-qabr.","Kami memasuki pagi dan kerajaan hanya milik Allah. Segala puji bagi Allah. Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Ya Tuhanku, aku memohon kebaikan hari ini dan sesudahnya, dan berlindung dari keburukan hari ini dan sesudahnya. Ya Tuhanku, aku berlindung dari kemalasan dan buruknya usia tua. Ya Tuhanku, aku berlindung dari azab di neraka dan azab di kubur.","HR. Muslim","pagi"),
+ _Z("m09s","Dzikir: petang hari milik Allah",3,"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","Amsaynaa wa amsal-mulku lillaah, walhamdu lillaah, laa ilaaha illallaahu wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli syai-in qadiir. Rabbi as-aluka khaira maa fii hadzihil-lailati wa khaira maa ba'dahaa, wa a'uudzu bika min syarri maa fii hadzihil-lailati wa syarri maa ba'daha. Rabbi a'uudzu bika minal-kasali wa suu-il-kibar. Rabbi a'uudzu bika min 'adzaabin fin-naar wa 'adzaabin fil-qabr.","Kami memasuki petang dan kerajaan hanya milik Allah. Segala puji bagi Allah. Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Ya Tuhanku, aku memohon kebaikan malam ini dan sesudahnya, dan berlindung dari keburukan malam ini dan sesudahnya. Ya Tuhanku, aku berlindung dari kemalasan dan buruknya usia tua. Ya Tuhanku, aku berlindung dari azab di neraka dan azab di kubur.","HR. Muslim","petang"),
+ _Z("m10p","Dzikir: fitrah Islam di pagi hari",3,"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ وَعَلَى كَلِمَةِ الْإِخْلَاصِ وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ","Ashbahnaa 'alaa fithratil-islaam, wa 'alaa kalimatil-ikhlaash, wa 'alaa diini nabiyyinaa muhammadin shallallaahu 'alaihi wa sallam, wa 'alaa millati abiinaa ibraahiima haniifan muslimaa, wa maa kaana minal-musyrikiin.","Kami memasuki pagi di atas fitrah Islam, kalimat ikhlas, agama Nabi kami Muhammad shallallahu 'alaihi wa sallam, dan agama bapak kami Ibrahim yang lurus dan berserah diri, dan dia bukan termasuk orang-orang musyrik.","HR. Ahmad","pagi"),
+ _Z("m10s","Dzikir: fitrah Islam di petang hari",3,"أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ وَعَلَى كَلِمَةِ الْإِخْلَاصِ وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ","Amsainaa 'alaa fithratil-islaam, wa 'alaa kalimatil-ikhlaash, wa 'alaa diini nabiyyinaa muhammadin shallallaahu 'alaihi wa sallam, wa 'alaa millati abiinaa ibraahiima haniifan muslimaa, wa maa kaana minal-musyrikiin.","Kami memasuki petang di atas fitrah Islam, kalimat ikhlas, agama Nabi kami Muhammad shallallahu 'alaihi wa sallam, dan agama bapak kami Ibrahim yang lurus dan berserah diri, dan dia bukan termasuk orang-orang musyrik.","HR. Ahmad","petang"),
+ _Z("m11p","Doa nikmat dan afiat di pagi hari",3,"اللَّهُمَّ إِنِّي أَصْبَحْتُ مِنْكَ فِي نِعْمَةٍ وَعَافِيَةٍ وَسِتْرٍ فَأَتِمَّ نِعْمَتَكَ عَلَيَّ وَعَافِيَتَكَ وَسِتْرَكَ فِي الدُّنْيَا وَالْآخِرَةِ","Allaahumma innii ashbahtu minka fii ni'matin wa 'aafiyatin wa sitr, fa atimma ni'mataka 'alayya wa 'aafiyataka wa sitraka fid-dunyaa wal-aakhirah.","Ya Allah, di pagi ini aku berada dalam nikmat, afiat, dan perlindungan dari-Mu. Sempurnakanlah nikmat, afiat, dan perlindungan-Mu atasku di dunia dan akhirat.","","pagi"),
+ _Z("m11s","Doa nikmat dan afiat di petang hari",3,"اللَّهُمَّ إِنِّي أَمْسَيْتُ مِنْكَ فِي نِعْمَةٍ وَعَافِيَةٍ وَسِتْرٍ فَأَتِمَّ نِعْمَتَكَ عَلَيَّ وَعَافِيَتَكَ وَسِتْرَكَ فِي الدُّنْيَا وَالْآخِرَةِ","Allaahumma innii amsaitu minka fii ni'matin wa 'aafiyatin wa sitr, fa atimma ni'mataka 'alayya wa 'aafiyataka wa sitraka fid-dunyaa wal-aakhirah.","Ya Allah, di petang ini aku berada dalam nikmat, afiat, dan perlindungan dari-Mu. Sempurnakanlah nikmat, afiat, dan perlindungan-Mu atasku di dunia dan akhirat.","","petang"),
+ _Z("m12p","Dzikir: syukur atas nikmat di pagi hari",3,"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ","Allaahumma maa ashbaha bii min ni'matin au bi-ahadin min khalqika fa minka wahdaka laa syariika lak, fa lakal-hamdu wa lakasy-syukr.","Ya Allah, nikmat apa pun yang kudapat di pagi ini, atau yang didapat salah satu makhluk-Mu, semuanya dari-Mu semata, tiada sekutu bagi-Mu. Bagi-Mu segala puji dan syukur.","HR. Abu Dawud","pagi"),
+ _Z("m12s","Dzikir: syukur atas nikmat di petang hari",3,"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ","Allaahumma maa amsaa bii min ni'matin au bi-ahadin min khalqika fa minka wahdaka laa syariika lak, fa lakal-hamdu wa lakasy-syukr.","Ya Allah, nikmat apa pun yang kudapat di petang ini, atau yang didapat salah satu makhluk-Mu, semuanya dari-Mu semata, tiada sekutu bagi-Mu. Bagi-Mu segala puji dan syukur.","HR. Abu Dawud","petang"),
+ _Z("m13","Dzikir: pujian yang layak bagi Allah",3,"يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ","Yaa rabbi lakal-hamdu kamaa yanbaghii lijalaali wajhika wa 'azhiimi sulthaanik.","Wahai Tuhanku, bagi-Mu segala puji sebagaimana layaknya bagi keagungan wajah-Mu dan kebesaran kekuasaan-Mu."),
+ _Z("m14","Dzikir dan doa: ridha dengan Allah, Islam, dan Nabi",3,"رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا وَرَسُولًا","Radhiitu billaahi rabbaa, wa bil-islaami diinaa, wa bi muhammadin nabiyyan wa rasuulaa.","Aku ridha Allah sebagai Tuhan, Islam sebagai agama, dan Muhammad sebagai nabi dan rasul.","HR. Abu Dawud dan Tirmidzi"),
+ _Z("m15","Dzikir: tasbih sebanyak makhluk-Nya",3,"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ","Subhaanallaahi wa bihamdih, 'adada khalqih, wa ridhaa nafsih, wa zinata 'arsyih, wa midaada kalimaatih.","Mahasuci Allah dan segala puji bagi-Nya, sebanyak jumlah makhluk-Nya, seridha diri-Nya, seberat Arasy-Nya, dan sebanyak tinta kalimat-Nya.","HR. Muslim"),
+ _Z("m16","Dzikir: perlindungan dengan nama Allah",3,"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","Bismillaahilladzii laa yadhurru ma'asmihi syai-un fil-ardhi wa laa fis-samaa-i wa huwas-samii'ul-'aliim.","Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi dan di langit yang dapat membahayakan, dan Dia Maha Mendengar lagi Maha Mengetahui.","HR. Abu Dawud dan Tirmidzi"),
+ _Z("m17","Doa: berlindung dari syirik",3,"اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ","Allaahumma innaa na'uudzu bika min an nusyrika bika syai-an na'lamuh, wa nastaghfiruka limaa laa na'lamuh.","Ya Allah, kami berlindung kepada-Mu dari menyekutukan-Mu dengan sesuatu yang kami ketahui, dan kami memohon ampun kepada-Mu atas apa yang tidak kami ketahui."),
+ _Z("m18","Doa: berlindung dengan kalimat Allah",3,"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","A'uudzu bikalimaatillaahit-taammaati min syarri maa khalaq.","Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan makhluk yang Dia ciptakan.","HR. Muslim"),
+ _Z("m19","Doa: berlindung dari gundah, malas, dan utang",3,"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ","Allaahumma innii a'uudzu bika minal-hammi wal-hazan, wa a'uudzu bika minal-'ajzi wal-kasal, wa a'uudzu bika minal-jubni wal-bukhl, wa a'uudzu bika min ghalabatid-daini wa qahrir-rijaal.","Ya Allah, aku berlindung kepada-Mu dari gundah dan sedih, dari lemah dan malas, dari pengecut dan kikir, serta dari lilitan utang dan penindasan manusia.","HR. Bukhari"),
+ _Z("m20","Doa: kesehatan badan, pendengaran, dan penglihatan",3,"اللَّهُمَّ عَافِنِي فِي بَدَنِي اللَّهُمَّ عَافِنِي فِي سَمْعِي اللَّهُمَّ عَافِنِي فِي بَصَرِي لَا إِلَهَ إِلَّا أَنْتَ","Allaahumma 'aafinii fii badanii, allaahumma 'aafinii fii sam'ii, allaahumma 'aafinii fii basharii, laa ilaaha illaa anta.","Ya Allah, sehatkanlah badanku. Ya Allah, sehatkanlah pendengaranku. Ya Allah, sehatkanlah penglihatanku. Tiada tuhan selain Engkau.","HR. Abu Dawud"),
+ _Z("m21","Doa: berlindung dari kekufuran, kefakiran, dan azab kubur",3,"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ لَا إِلَهَ إِلَّا أَنْتَ","Allaahumma innii a'uudzu bika minal-kufri wal-faqr, wa a'uudzu bika min 'adzaabil-qabr, laa ilaaha illaa anta.","Ya Allah, aku berlindung kepada-Mu dari kekufuran dan kefakiran, dan berlindung kepada-Mu dari azab kubur. Tiada tuhan selain Engkau.","HR. Abu Dawud"),
+ _Z("m22","Dzikir dan doa: Sayyidul Istighfar",3,"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","Allaahumma anta rabbii laa ilaaha illaa anta, khalaqtanii wa ana 'abduka, wa ana 'alaa 'ahdika wa wa'dika mastatha'tu, a'uudzu bika min syarri maa shana'tu, abuu-u laka bini'matika 'alayya, wa abuu-u bidzanbii faghfirlii, fa innahu laa yaghfirudz-dzunuuba illaa anta.","Ya Allah, Engkau Tuhanku, tiada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku berada di atas perjanjian dan janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan yang kuperbuat. Aku mengakui nikmat-Mu atasku dan mengakui dosaku, maka ampunilah aku, sebab tiada yang mengampuni dosa selain Engkau.","HR. Bukhari"),
+ _Z("m23","Dzikir dan doa: istighfar",3,"أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ","Astaghfirullaahal-ladzii laa ilaaha illaa huwal-hayyul-qayyuumu wa atuubu ilaih.","Aku memohon ampun kepada Allah yang tiada tuhan selain Dia, Yang Maha Hidup lagi Maha Berdiri Sendiri, dan aku bertaubat kepada-Nya.","HR. Abu Dawud dan Tirmidzi"),
+ _Z("m24","Dzikir dan doa: shalawat Ibrahimiyah",10,"اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى سَيِّدِنَا إِبْرَاهِيمَ وَعَلَى آلِ سَيِّدِنَا إِبْرَاهِيمَ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى سَيِّدِنَا إِبْرَاهِيمَ وَعَلَى آلِ سَيِّدِنَا إِبْرَاهِيمَ فِي الْعَالَمِينَ إِنَّكَ حَمِيدٌ مَجِيدٌ","Allaahumma shalli 'alaa sayyidinaa muhammadin wa 'alaa aali sayyidinaa muhammad, kamaa shallaita 'alaa sayyidinaa ibraahiima wa 'alaa aali sayyidinaa ibraahiim, wa baarik 'alaa sayyidinaa muhammadin wa 'alaa aali sayyidinaa muhammad, kamaa baarakta 'alaa sayyidinaa ibraahiima wa 'alaa aali sayyidinaa ibraahiima fil-'aalamiin, innaka hamiidun majiid.","Ya Allah, limpahkanlah shalawat kepada Muhammad dan keluarga Muhammad sebagaimana Engkau melimpahkan shalawat kepada Ibrahim dan keluarga Ibrahim. Berkahilah Muhammad dan keluarga Muhammad sebagaimana Engkau memberkahi Ibrahim dan keluarga Ibrahim di seluruh alam. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.","HR. Bukhari dan Muslim"),
+ _Z("m25","Dzikir: tasbih, tahmid, tahlil, takbir",100,"سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ","Subhaanallaah, walhamdu lillaah, wa laa ilaaha illallaah, wallaahu akbar.","Mahasuci Allah, segala puji bagi Allah, tiada tuhan selain Allah, dan Allah Mahabesar."),
+ _Z("m26","Dzikir: tahlil",10,"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","Laa ilaaha illallaahu wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu yuhyii wa yumiitu wa huwa 'alaa kulli syai-in qadiir.","Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, Dia menghidupkan dan mematikan, dan Dia Mahakuasa atas segala sesuatu."),
+ _Z("m27","Dzikir dan doa: tasbih dan istighfar",3,"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ","Subhaanakallaahumma wa bihamdika, asyhadu an laa ilaaha illaa anta, astaghfiruka wa atuubu ilaik.","Mahasuci Engkau ya Allah dan segala puji bagi-Mu. Aku bersaksi tiada tuhan selain Engkau. Aku memohon ampun dan bertaubat kepada-Mu."),
+ _Z("m28","Shalawat",1,"اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ عَبْدِكَ وَرَسُولِكَ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلِّمْ","Allaahumma shalli 'alaa sayyidinaa muhammadin 'abdika wa rasuulikan-nabiyyil-ummiyyi wa 'alaa aalihi wa shahbihi wa sallim.","Ya Allah, limpahkanlah shalawat dan salam kepada junjungan kami Muhammad, hamba dan rasul-Mu, nabi yang ummi, beserta keluarga dan sahabatnya."),
+ _Z("m29","Dzikir: penutup pujian",1,"سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","Subhaana rabbika rabbil-'izzati 'ammaa yashifuun, wa salaamun 'alal-mursaliin, walhamdu lillaahi rabbil-'aalamiin.","Mahasuci Tuhanmu, Tuhan Yang Maha Perkasa, dari apa yang mereka sifatkan. Salam sejahtera bagi para rasul. Segala puji bagi Allah, Tuhan semesta alam.","QS. Ash-Shaffat: 180-182"),
+ _R("m30","QS. Ali Imran 26-27",1,3,26,27),
+ _Z("m31p","Dzikir: datangnya siang di waktu pagi",1,"اللَّهُمَّ إِنَّ هَذَا إِقْبَالُ نَهَارِكَ وَإِدْبَارُ لَيْلِكَ وَأَصْوَاتُ دُعَاتِكَ فَاغْفِرْ لِي","Allaahumma inna haadzaa iqbaalu nahaarika wa idbaaru lailika wa ashwaatu du'aatika, faghfirlii.","Ya Allah, ini saat datangnya siang-Mu, perginya malam-Mu, dan terdengarnya suara orang-orang yang menyeru-Mu, maka ampunilah aku.","","pagi"),
+ _Z("m31s","Dzikir: datangnya malam di waktu petang",1,"اللَّهُمَّ إِنَّ هَذَا إِقْبَالُ لَيْلِكَ وَإِدْبَارُ نَهَارِكَ وَأَصْوَاتُ دُعَاتِكَ فَاغْفِرْ لِي","Allaahumma inna haadzaa iqbaalu lailika wa idbaaru nahaarika wa ashwaatu du'aatika, faghfirlii.","Ya Allah, ini saat datangnya malam-Mu, perginya siang-Mu, dan terdengarnya suara orang-orang yang menyeru-Mu, maka ampunilah aku.","HR. Abu Dawud","petang"),
+ _Z("m32","Doa Rabithah",1,"اللَّهُمَّ إِنَّكَ تَعْلَمُ أَنَّ هَذِهِ الْقُلُوبَ قَدِ اجْتَمَعَتْ عَلَى مَحَبَّتِكَ وَالْتَقَتْ عَلَى طَاعَتِكَ وَتَوَحَّدَتْ عَلَى دَعْوَتِكَ وَتَعَاهَدَتْ عَلَى نُصْرَةِ شَرِيعَتِكَ فَوَثِّقِ اللَّهُمَّ رَابِطَتَهَا وَأَدِمْ وُدَّهَا وَاهْدِهَا سُبُلَهَا وَامْلَأْهَا بِنُورِكَ الَّذِي لَا يَخْبُو وَاشْرَحْ صُدُورَهَا بِفَيْضِ الْإِيمَانِ بِكَ وَجَمِيلِ التَّوَكُّلِ عَلَيْكَ وَأَحْيِهَا بِمَعْرِفَتِكَ وَأَمِتْهَا عَلَى الشَّهَادَةِ فِي سَبِيلِكَ إِنَّكَ نِعْمَ الْمَوْلَى وَنِعْمَ النَّصِيرُ","Allaahumma innaka ta'lamu anna haadzihil-quluuba qadijtama'at 'alaa mahabbatik, wal-taqat 'alaa thaa'atik, wa tawahhadat 'alaa da'watik, wa ta'aahadat 'alaa nushrati syarii'atik. Fa watstsiqillaahumma raabithatahaa, wa adim wuddahaa, wahdihaa subulahaa, wamla-hhaa binuurikal-ladzii laa yakhbuu, wasyrah shuduurahaa bifaidhil-iimaani bik, wa jamiilit-tawakkuli 'alaik, wa ahyihaa bima'rifatik, wa amithaa 'alasy-syahaadati fii sabiilik, innaka ni'mal-maulaa wa ni'man-nashiir.","Ya Allah, Engkau mengetahui bahwa hati-hati ini telah berkumpul karena cinta kepada-Mu, bertemu dalam ketaatan kepada-Mu, bersatu dalam dakwah-Mu, dan berjanji untuk menolong syariat-Mu. Maka kokohkanlah ikatannya, kekalkanlah kasih sayangnya, tunjukkanlah jalan-jalannya, penuhilah dengan cahaya-Mu yang tidak pernah padam, lapangkanlah dada-dadanya dengan limpahan iman kepada-Mu dan indahnya tawakal kepada-Mu, hidupkanlah dengan mengenal-Mu, dan matikanlah dalam syahid di jalan-Mu. Sesungguhnya Engkau sebaik-baik pelindung dan penolong."),
+ _Z("m33","Doa penutup dan shalawat",1,"اللَّهُمَّ آمِينَ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ","Allaahumma aamiin, wa shallallaahu 'alaa sayyidinaa muhammadin nabiyyil-ummiyyi wa 'alaa aalihi wa shahbihi wa sallam.","Ya Allah, kabulkanlah. Semoga Allah melimpahkan shalawat dan salam kepada junjungan kami Muhammad, nabi yang ummi, beserta keluarga dan sahabatnya.")
 ];
+const PD_OLD={"pd-tahajud":"Waktu: setelah bangun dari tidur malam (setelah sholat Isya), terbaik di sepertiga malam terakhir sampai sebelum Subuh.\nJumlah: minimal 2 rakaat, salam setiap 2 rakaat (umumnya sampai 8-12 rakaat).\nCara: niat, takbiratul ihram, baca Al-Fatihah dan surat pendek, lalu sholat seperti biasa. Tutup dengan sholat Witir bila belum.\nSetelah sholat, perbanyak doa dan istighfar.","pd-dhuha":"Waktu: sekitar 15-20 menit setelah matahari terbit sampai sebelum masuk waktu Dzuhur. Waktu paling utama saat matahari sudah mulai panas (kira-kira seperempat siang, sekitar jam 9 pagi).\nJumlah: minimal 2 rakaat, boleh 4, 6, atau 8 rakaat, salam setiap 2 rakaat.","pd-witir":"Waktu: setelah sholat Isya sampai sebelum Subuh.\nJumlah: rakaat ganjil, paling sedikit 1 rakaat. Boleh 3, 5, 7, dan seterusnya. Penutup sholat malam."};
+const SEED_DZIKIR_OLD=["z-kursi","z-ikhlas","z-falaq","z-nas","z-sayyid","z-bism","z-ridha","z-hasbi","z-tasbih","z-tahlil","z-istighfar","z-taammat","m-fatihah","m-baq1","m-baq255","m-baq284","m-ikhlas","m-falaq","m-nas"];
 
 function seedContent(){
  return {
@@ -344,6 +369,8 @@ function seedContent(){
   hafalan:[],
   panduan:JSON.parse(JSON.stringify(SEED_PANDUAN)),
   dzikir:JSON.parse(JSON.stringify(SEED_DZIKIR)),
+  dzv:2,
+  pdv:2,
   perDay:20,
   qadhaDebt:0
  };
@@ -393,7 +420,7 @@ const IDB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const
 /* ===== data tersimpan ===== */
 const LS="deenly.v1",LL="deenly.local";
 function defaultData(){return{v:1,content:seedContent(),contentAt:0,settings:seedSettings(),settingsAt:0,logs:{},prog:{},til:{s:1,a:0,khatam:0,ts:0}}}
-function fixData(o){const d=defaultData();o=o&&typeof o==="object"?o:{};const r={...d,...o};r.content={...d.content,...(o.content||{})};r.settings={...d.settings,...(o.settings||{})};r.til={...d.til,...(o.til||{})};r.logs=o.logs||{};r.prog=o.prog||{};for(const k of["habits","hafalan","panduan","dzikir"])if(!Array.isArray(r.content[k]))r.content[k]=d.content[k];return r}
+function fixData(o){const d=defaultData();o=o&&typeof o==="object"?o:{};let mig=false;if(o.content&&(o.content.dzv||0)<2){mig=true;const old=Array.isArray(o.content.dzikir)?o.content.dzikir:[];o={...o,content:{...o.content,dzikir:[...JSON.parse(JSON.stringify(SEED_DZIKIR)),...old.filter(x=>!SEED_DZIKIR_OLD.includes(x.id)).map(x=>x.g==="matsurat"?{...x,g:"both"}:x)],dzv:2},contentAt:Date.now()}}if(o.content&&(o.content.pdv||0)<2){let ch=false;const pd=(Array.isArray(o.content.panduan)?o.content.panduan:[]).map(x=>{const nw=SEED_PANDUAN.find(q=>q.id===x.id);if(nw&&PD_OLD[x.id]!==undefined&&x.body===PD_OLD[x.id]){ch=true;return{...x,body:nw.body}}return x});o={...o,content:{...o.content,panduan:pd,pdv:2},...(ch?{contentAt:Date.now()}:{})}}const r={...d,...o};r.content={...d.content,...(o.content||{})};r.settings={...d.settings,...(o.settings||{})};r.til={...d.til,...(o.til||{})};r.logs=o.logs||{};r.prog=o.prog||{};for(const k of["habits","hafalan","panduan","dzikir"])if(!Array.isArray(r.content[k]))r.content[k]=d.content[k];return r}
 function loadJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 let D=fixData(loadJSON(LS));
 let L={loc:{name:"Jakarta",lat:-6.2088,lon:106.8456,tz:7,set:false},fb:null,...(loadJSON(LL)||{})};
@@ -423,7 +450,7 @@ function applyTheme(){const s=D.settings,h=document.documentElement,st=h.style;
  const m=$('meta[name="theme-color"]');if(m)m.content=getComputedStyle(h).getPropertyValue("--bg").trim()||"#FBF3E8"}
 
 /* ===== toast & sheet ===== */
-let ACT0_toast,_tt,_tfn=null;function toast(m,act){const t=$("#toast");t.innerHTML=esc(m)+(act?` <button class="tbtn" data-act="toast-act">${esc(act.label)}</button>`:"");_tfn=act?act.fn:null;t.classList.toggle("act",!!act);t.classList.add("on");clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove("on"),act?6000:2200)}
+let ACT0_toast,_tt,_tfn=null;function toast(m,act){const t=$("#toast");t.innerHTML=esc(m)+(act?` <button class="tbtn" data-act="toast-act">${esc(act.label)}</button>`:"");_tfn=act?act.fn:null;t.classList.toggle("act",!!act);t.classList.add("on");clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove("on"),act?(act.ms||6000):2200)}
 ACT0_toast=()=>{const f=_tfn;_tfn=null;const t=$("#toast");t.classList.remove("on");f&&f()};
 function openSheet(html){const r=$("#sheet-root");r.innerHTML=`<div class="scrim" data-act="sheet-x"></div><div class="sheet" role="dialog">${html}</div>`;r.classList.add("on");document.body.classList.add("sheet-open")}
 function closeSheet(){E.card=null;const r=$("#sheet-root");r.classList.remove("on");r.innerHTML="";document.body.classList.remove("sheet-open")}
@@ -471,11 +498,25 @@ function render(top){
 setInterval(()=>{const v=VIEWS[R.route];if(v&&v.tick)try{v.tick()}catch(e){}},1000);
 
 /* ===== delegasi event ===== */
-document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const f=ACT[t.dataset.act];if(f){e.preventDefault&&t.tagName==="A"&&e.preventDefault();f(t,e)}});
-document.addEventListener("input",e=>{const t=e.target;
+/* ===== urungkan (undo) untuk semua perubahan data ===== */
+const UNDO={pray:["Sholat diubah"],hab:["Habit diubah"],"fast-q":["Puasa dicatat"],"f-toggle":["Puasa diubah"],zc:["Hitungan dzikir bertambah",3500],"z-reset":["Hitungan direset"],
+ "til-read":["Tilawah dicatat"],"til-done":["Tilawah dicatat"],"til-add":["Tilawah dicatat"],"til-edit-ok":["Target tilawah tersimpan"],"qadha-ok":["Qadha tersimpan"],
+ "h-all":["Ditandai hafal"],"h-mur":["Murajaah dicatat"],"h-add-juz":["Target ditambahkan"],"h-add-surat":["Target ditambahkan"],"z-addq-ok":["Ayat ditambahkan"],
+ "card-save":["Kartu tersimpan"],"ask-yes":["Dihapus"]};
+let _U=null,_sl=null;
+const snapD=()=>JSON.stringify({logs:D.logs,prog:D.prog,til:D.til,content:D.content});
+function undoLast(){if(!_U)return;const b=JSON.parse(_U);_U=null;const now=Date.now(),J=JSON.stringify;
+ for(const g of["logs","prog"]){const keys=new Set([...Object.keys(D[g]),...Object.keys(b[g])]);
+  keys.forEach(k=>{if(J(D[g][k])!==J(b[g][k]))D[g][k]={...(b[g][k]||(g==="prog"?{n:0,last:""}:{})),ts:now}})}
+ if(J(D.til)!==J(b.til))D.til={...b.til,ts:now};
+ if(J(D.content)!==J(b.content)){D.content=b.content;D.contentAt=now}
+ save();toast("Dibatalkan");if(R.route==="quran"&&R.quran&&R.quran.reader)loadReader(true);else render()}
+const offerUndo=(bs,u)=>{if(snapD()!==bs){_U=bs;toast(u[0],{label:"Urungkan",fn:undoLast,ms:u[1]})}};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const f=ACT[t.dataset.act];if(f){e.preventDefault&&t.tagName==="A"&&e.preventDefault();const u=UNDO[t.dataset.act],bs=u?snapD():null;f(t,e);if(u)offerUndo(bs,u)}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.in==="hrange"&&!_sl)_sl=snapD();
  if(t.dataset.bind){const[l,id,f]=t.dataset.bind.split("|");const it=E.card&&E.card.id===id?E.card.item:null;if(it)it[f]=t.dataset.num?(+t.value||0):t.value}
  else if(t.dataset.in&&INP[t.dataset.in])INP[t.dataset.in](t,e)});
-document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ch&&CHG[t.dataset.ch])CHG[t.dataset.ch](t,e)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.in==="hrange"&&_sl){const bs=_sl;_sl=null;offerUndo(bs,["Progres hafalan diubah"])}if(t.dataset.ch&&CHG[t.dataset.ch])CHG[t.dataset.ch](t,e)});
 Object.assign(ACT,{
  nav:t=>go(t.dataset.r),settings:()=>go("settings"),
  "edit-start":()=>{E.show=!E.show;render()},"edit-done":()=>{E.show=false;render()},
@@ -762,7 +803,7 @@ function updateDial(){const rose=$("#rose"),arr=$("#arrow");if(!rose)return;cons
  const bt=$("#cmpbtn");if(bt)bt.hidden=true}
 
 /* ===== Amalan: Dzikir (termasuk Al-Ma'tsurat) & Panduan ibadah ===== */
-const ZT=[["pagi","Pagi"],["petang","Petang"],["matsurat","Al-Ma'tsurat"],["lain","Lainnya"]];
+const ZT=[["pagi","Pagi"],["petang","Petang"],["lain","Lainnya"]];
 const PCATS=["Sholat","Doa","Puasa","Lainnya"];
 const inTab=(it,t)=>t==="pagi"?(it.g==="pagi"||it.g==="both"):t==="petang"?(it.g==="petang"||it.g==="both"):it.g===t;
 function moveIn(list,id,d,fn){const arr=C()[list],idx=arr.findIndex(x=>x.id===id);if(idx<0)return false;let j=idx+d;while(j>=0&&j<arr.length&&fn&&!fn(arr[j]))j+=d;if(j<0||j>=arr.length)return false;[arr[idx],arr[j]]=[arr[j],arr[idx]];return true}
@@ -780,7 +821,7 @@ function dzikirHtml(){const zt=R.amalan.zt,items=C().dzikir.filter(it=>inTab(it,
  const tabs=`<div class="chips">${ZT.map(x=>`<button class="chip ${zt===x[0]?"on":""}" data-act="z-tab" data-t="${x[0]}">${x[1]}</button>`).join("")}</div>`;
  const addbar=`<div class="row gap wrap only-edit flx" style="margin-bottom:12px"><button class="btn sm" data-act="card-new" data-l="dzikir">${ic("plus")} Tambah dzikir / doa</button><button class="btn sm" data-act="z-addq">${ic("plus")} Tambah ayat Quran</button></div>`;
  const done=items.filter(it=>(z[it.id+"|"+zt]||0)>=it.n).length;
- const intro=zt==="matsurat"?`<div class="note" style="margin-bottom:12px">Bagian Al-Quran dari Al-Ma'tsurat sudah terisi dan teksnya diambil langsung dari Al-Quran. Untuk doa-doa lainnya, tambahkan sendiri: tekan ikon pensil di atas, lalu Tambah dzikir / doa (tempel dari buku atau aplikasi Al-Ma'tsurat milikmu).</div>`:"";
+ const intro=zt==="lain"?"":`<div class="sub" style="margin-bottom:12px">Urutan mengikuti Al-Ma'tsurat Sugra. Ayat Al-Quran terisi otomatis dari Al-Quran.</div>`;
  return tabs+addbar+intro+(items.length?`<div class="row" style="margin-bottom:10px"><span class="sub sp">Selesai ${done} dari ${items.length}</span><button class="link no-edit" data-act="z-reset">Atur ulang hari ini</button></div>`:"")+
   (items.map(it=>{const key=it.id+"|"+zt,c=z[key]||0,ok=c>=it.n;
    return`<div class="cnt ${ok?"done":""}" role="button" tabindex="0" data-act="zc" data-key="${key}" data-n="${it.n}"><span class="k">${c}/${it.n}x</span><b>${esc(it.t)}</b>
@@ -792,7 +833,7 @@ CHG.zg=t=>{if(E.card)E.card.item.g=t.value};
 CARDNEW.dzikir=()=>{const zt=R.amalan.zt;return{id:"z"+uid(),t:"",g:zt,n:1,ar:"",lat:"",idn:"",src:""}};
 FORMS.dzikir=it=>`<label class="f">Judul</label><input type="text" value="${esc(it.t)}" data-bind="dzikir|${it.id}|t">
   <div class="row gap"><div class="sp"><label class="f">Jumlah baca</label><input type="number" min="1" value="${it.n}" data-bind="dzikir|${it.id}|n" data-num="1"></div>
-  <div class="sp"><label class="f">Waktu</label><select data-ch="zg">${[["pagi","Pagi"],["petang","Petang"],["both","Pagi & petang"],["matsurat","Al-Ma'tsurat"],["lain","Lainnya"]].map(o=>`<option value="${o[0]}" ${it.g===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div></div>
+  <div class="sp"><label class="f">Waktu</label><select data-ch="zg">${[["pagi","Pagi"],["petang","Petang"],["both","Pagi & petang"],["lain","Lainnya"]].map(o=>`<option value="${o[0]}" ${it.g===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div></div>
   ${it.ref?`<div class="note mt">Teks otomatis dari Al-Quran: ${esc(segLabel({s:it.ref.s,from:it.ref.from,to:it.ref.to}))}</div>`:`<label class="f">Teks Arab</label><textarea dir="rtl" lang="ar" style="font-family:var(--arab);font-size:1.2rem" data-bind="dzikir|${it.id}|ar">${esc(it.ar||"")}</textarea>
   <label class="f">Latin</label><textarea data-bind="dzikir|${it.id}|lat">${esc(it.lat||"")}</textarea><label class="f">Arti</label><textarea data-bind="dzikir|${it.id}|idn">${esc(it.idn||"")}</textarea>`}
   <label class="f">Sumber / catatan</label><input type="text" value="${esc(it.src||"")}" data-bind="dzikir|${it.id}|src">`;
@@ -802,17 +843,24 @@ ACT["z-addq"]=()=>openSheet(`<h3>Tambah ayat Quran</h3><p class="sub">Teks Arab,
  <label class="f">Dibaca berapa kali</label><input type="number" id="aq-n" min="1" value="1">
  <button class="btn pri mt" style="width:100%" data-act="z-addq-ok">Tambahkan</button>`);
 ACT["z-addq-ok"]=()=>{const s=+$("#aq-s").value,max=AYAH[s-1];let f=Math.min(max,Math.max(1,+$("#aq-f").value||1)),t=Math.min(max,Math.max(f,+$("#aq-t").value||f)),n=Math.max(1,+$("#aq-n").value||1);
- C().dzikir.unshift({id:"z"+uid(),t:segLabel({s,from:f,to:t}),g:R.amalan.zt==="lain"?"lain":R.amalan.zt==="matsurat"?"matsurat":R.amalan.zt,n,ref:{s,from:f,to:t},src:""});commit();closeSheet();render()};
+ C().dzikir.unshift({id:"z"+uid(),t:segLabel({s,from:f,to:t}),g:R.amalan.zt,n,ref:{s,from:f,to:t},src:""});commit();closeSheet();render()};
 async function hydrateRefs(){const st=S();for(const el of $$(".refbox")){const[s,f,t]=el.dataset.ref.split(":").map(Number);
  try{const v=await getSurah(s);if(!el.isConnected)continue;el.innerHTML=v.ayat.slice(f-1,t).map(a=>`<div class="ar" lang="ar" data-ay="${s}-${a.a}" style="font-size:${Math.max(22,st.arab-3)}px;margin-top:6px">${esc(a.ar)} <span class="sub" style="font-family:var(--font)">(${a.a})</span></div>${st.latin&&a.lat?`<div class="lat">${esc(a.lat)}</div>`:""}${st.terj&&a.id?`<div class="idn">${esc(a.id)}</div>`:""}`).join("");tjApply(el,s)}
  catch(e){el.innerHTML=`<div class="sub">Ayat perlu internet untuk dimuat pertama kali.</div>`}}}
 
 /* ---- Panduan ibadah ---- */
+function bodyHtml(b){const L=String(b||"").split("\n"),out=[];let mode="";const close=()=>{if(mode)out.push("</"+mode+">");mode=""};
+ for(const raw of L){const l=raw.trim();if(!l){close();continue}
+  let m;
+  if(m=l.match(/^(\d+)[.)]\s+(.*)$/)){if(mode!=="ol"){close();out.push("<ol>");mode="ol"}out.push("<li>"+esc(m[2])+"</li>")}
+  else if(m=l.match(/^[-*\u2022]\s+(.*)$/)){if(mode!=="ul"){close();out.push("<ul>");mode="ul"}out.push("<li>"+esc(m[1])+"</li>")}
+  else{close();if((m=l.match(/^([^:\n]{2,28}):\s*(.*)$/))&&m[1].split(" ").length<=4)out.push(m[2]?`<p><b>${esc(m[1])}:</b> ${esc(m[2])}</p>`:`<h5>${esc(m[1])}</h5>`);else out.push("<p>"+esc(l)+"</p>")}}
+ close();return out.join("")}
 function panduanListHtml(){const a=R.amalan,q=a.pq.trim().toLowerCase();
  const items=C().panduan.filter(p=>(a.pc==="Semua"||p.cat===a.pc)&&(!q||[p.title,p.ar,p.lat,p.idn,p.body,p.src].join(" ").toLowerCase().includes(q)));
  return items.map(p=>`<details class="pn" ${E.show?"open":""}><summary><div class="row"><span class="sp">${esc(p.title||"Tanpa judul")}</span><span class="pill">${esc(p.cat)}</span></div></summary>
   ${p.ar?`<div class="ar" lang="ar" style="font-size:${S().arab-2}px;margin-top:10px">${esc(p.ar)}</div>`:""}${p.lat?`<div class="lat">${esc(p.lat)}</div>`:""}${p.idn?`<div class="idn pre">${esc(p.idn)}</div>`:""}
-  ${p.body?`<div class="pre mt" style="font-size:.93rem">${esc(p.body)}</div>`:""}${p.src?`<div class="sub mt2">${esc(p.src)}</div>`:""}
+  ${p.body?`<div class="pb mt">${bodyHtml(p.body)}</div>`:""}${p.src?`<div class="sub mt2">${esc(p.src)}</div>`:""}
   <div class="mt"><button class="btn sm" data-act="p-copy" data-id="${p.id}">Salin teks</button></div>${ctl("panduan",p.id)}</details>`).join("")||`<div class="empty">Belum ada catatan. Tekan ikon pensil di atas, lalu Tambah panduan / doa, untuk menyimpan doa atau tata cara ibadah dari mana pun.</div>`}
 function panduanHtml(){const a=R.amalan;
  return`<div class="row only-edit flx" style="margin-bottom:12px"><button class="btn sm" data-act="card-new" data-l="panduan">${ic("plus")} Tambah panduan / doa</button></div><section class="card"><input type="search" placeholder="Cari doa atau tata cara" value="${esc(a.pq)}" data-in="psearch">
@@ -823,7 +871,7 @@ FORMS.panduan=p=>`<label class="f">Judul</label><input type="text" value="${esc(
   <label class="f">Teks Arab / niat (opsional)</label><textarea dir="rtl" lang="ar" style="font-family:var(--arab);font-size:1.2rem" data-bind="panduan|${p.id}|ar">${esc(p.ar||"")}</textarea>
   <label class="f">Latin (opsional)</label><textarea data-bind="panduan|${p.id}|lat">${esc(p.lat||"")}</textarea>
   <label class="f">Arti (opsional)</label><textarea data-bind="panduan|${p.id}|idn">${esc(p.idn||"")}</textarea>
-  <label class="f">Isi / tata cara / catatan</label><textarea style="min-height:130px" data-bind="panduan|${p.id}|body">${esc(p.body||"")}</textarea>
+  <label class="f">Isi / tata cara / catatan</label><div class="sub" style="margin-bottom:6px">Satu langkah per baris. Awali dengan 1. 2. 3. untuk langkah berurutan, atau tanda - untuk poin. Baris seperti "Waktu: ..." akan dicetak tebal labelnya.</div><textarea style="min-height:130px" data-bind="panduan|${p.id}|body">${esc(p.body||"")}</textarea>
   <label class="f">Sumber (misalnya akun sosmed atau kitab)</label><input type="text" value="${esc(p.src||"")}" data-bind="panduan|${p.id}|src">`;
 INP.psearch=t=>{R.amalan.pq=t.value;const l=$("#plist");if(l)l.innerHTML=panduanListHtml()};
 ACT["p-cat"]=t=>{R.amalan.pc=t.dataset.c;render()};
@@ -1039,10 +1087,11 @@ VIEWS.settings={html(){const s=S();
   <div class="mt"><button class="btn" data-act="dl-all">Unduh seluruh Quran untuk offline</button><div class="sub mt2" id="dlst">Bagian yang pernah dibuka sudah tersimpan otomatis di perangkat.</div></div></section>
  <section class="card"><h3>Lokasi & tanggal</h3><div class="row"><span class="sp">Lokasi: <b>${esc(L.loc.name)}</b></span><button class="btn sm" data-act="loc-open">Ubah</button></div>
   <div class="row mt"><span class="sp">Koreksi tanggal hijriah<div class="sub">Sesuaikan jika tanggal hijriah beda 1 hari dengan kalender pemerintah.</div></span><button class="ib" style="width:36px;height:36px" data-act="hij" data-d="-1" aria-label="Kurangi">&minus;</button><b style="min-width:28px;text-align:center">${s.hijri>0?"+":""}${s.hijri}</b><button class="ib" style="width:36px;height:36px" data-act="hij" data-d="1" aria-label="Tambah">${ic("plus")}</button></div></section>
+ ${rmHtml()}
  <section class="card"><h3>Sinkron antar perangkat</h3><div id="sync-box">${syncHtml()}</div></section>
  <section class="card"><h3>Cadangan data</h3><div class="row gap wrap"><button class="btn" data-act="exp">Unduh cadangan</button><label class="btn" style="cursor:pointer">Pulihkan dari file<input type="file" accept="application/json,.json" data-ch="imp" hidden></label></div>
   <div class="mt"><button class="btn danger sm" data-act="reset-all">Hapus semua data di perangkat ini</button></div></section>
- <p class="sub center">Deenly versi 1.5 (dibuat 20/12 13:17)</p>`}};
+ <p class="sub center">Deenly versi 1.5 (dibuat 21/12 06:17)</p>`}};
 Object.assign(ACT,{
  "set-theme":t=>{setSet("theme",t.dataset.v);render()},"set-bg":t=>{setSet("bg",t.dataset.v);render()},
  "set-fs":t=>{setSet("fs",t.dataset.v);render()},"set-rad":t=>{setSet("rad",t.dataset.v);render()},
@@ -1089,6 +1138,72 @@ Object.assign(ACT,{
  "sy-out":async()=>{try{await Sync.m.signOut(Sync.auth)}catch(e){}},
  "sy-now":()=>{Sync.push();toast("Mengirim data...")}
 });
+
+/* ===== Pengingat / notifikasi ===== */
+const RMD={on:false,sh:[1,1,1,1,1],pre:0,dhuha:0,dzp:0,dzs:0,puasa:0,chk:0,chkAt:"21:00"};
+L.rm={...RMD,...(L.rm||{})};L.rmf=L.rmf||{};
+const rmSup=()=>"Notification" in window;
+const rmPerm=()=>rmSup()?Notification.permission:"unsupported";
+let _reg=null,_swOk=null;
+async function swReg(){try{if(!("serviceWorker" in navigator))throw 0;_reg=await navigator.serviceWorker.register("sw.js");await navigator.serviceWorker.ready;_swOk=true}catch(e){_reg=null;_swOk=false}return _reg}
+const rmEp=(y,m,d,min)=>Date.UTC(y,m-1,d)+min*60000-L.loc.tz*3600e3;
+function rmEvents(y,m,d){const r=L.rm,t=dayTimes(y,m,d),out=[],pre=r.pre||0,E=(k,min,title,body)=>out.push({id:`${y}-${m}-${d}:${k}`,at:rmEp(y,m,d,min),title,body});
+ const kk=["subuh","dzuhur","ashar","maghrib","isya"];
+ SHOLAT.forEach((nm,i)=>{if(r.sh[i])E("s"+i,t[kk[i]]-pre,pre?`${nm} ${pre} menit lagi`:`Waktunya sholat ${nm}`,`${hm(t[kk[i]])} untuk ${L.loc.name}`)});
+ if(r.dhuha)E("dh",t.dhuhaBest,"Waktu sholat Dhuha","Waktu paling utama sekitar sekarang.");
+ if(r.dzp)E("dp",t.terbit+15,"Dzikir pagi","Saatnya membaca Al-Ma'tsurat pagi.");
+ if(r.dzs)E("ds",t.ashar+20,"Dzikir petang","Saatnya membaca Al-Ma'tsurat petang.");
+ if(r.puasa){const pi=puasaInfo(new Date(y,m-1,d+1));if(!pi.haram&&pi.sug.length)E("pu",19*60,"Besok disunnahkan puasa",pname(pi.sug[0]))}
+ if(r.chk){const[h,mi]=String(r.chkAt||"21:00").split(":").map(Number);E("ck",(h||0)*60+(mi||0),"Checklist hari ini","Cek sholat, dzikir, dan habit hari ini.")}
+ return out}
+async function rmShow(title,body,tag){const o={body,tag,icon:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAH50lEQVR4Xu3cMa4URxDGcUAQcQiO4YRzkDm1EJIlJGT5DJaFhGQJIafOOAeJj8EhiAiwBtTPTdOzPdNd1VNV/f+F2G93lvd9U9W7vHf/njEf3r76YuySIOjpi9f3BR9u2KUXQ9ixubIU0wtA6HHL7DJMKwDBxxmziqBeAIKPEdpFUCsAwYckrSKIF4DgQ5N0ER5IXizhhzbpjIlMAOmLAo6QmAbDE4Dw4yoS2RsqgMQFACNGM9hdgNEnBqSMZLGrACNPCGjozeTpQ3DvE0n5+OmR1ENBwZPHnxUe9bizB+NTBZgdfsIew+xSnCnB4QLMCj+hj21WGY6W4FABZoT/aPCfPX8ZOyHOvX/35tArmFGEIyVoFkA7/K3gE3jfWoXQLkKrBA+v+uu9FXxCH0f+vayVIeVAuwh7bk4Arbt/LfyEfi21MmiV4NYU2P0cgPBDU+2GV7sxSriV5WkrEHd9lFIJ8mkweyWqTgDpuz/hxy0zpsFeptUnQBl+dn3U7E0DrXNB8sMEkLz7E36cVd4ga9tDr1q2u/4x3BGEH700S1D6rgBSd3/Cj1FaJSgzrjYBEnZ+9JqRnbsCaNz9Z7wAxJZnSOo8kGdddAJIXSCwRzpjYgVg74cWrfPA5msBpNYf9n5okV6nU+ZFJoD0WAJapDInUoCcdFMBzc1iuAB5Ewk/tEm/KzRcAMCzByMHYKk9DOg1ksEt+2ITgPUHs0hmTawAgEfdBRgZPYCkkSx2FyAnOZKAI6QyJ1IAxPPvP3/Ge1EVFABLowD4Qbr7rzAFugrAp7+wQOJT4a4CAFFQAHynXHuir0EUAEtT/8VYK/jr91+6X+avf/zd/bUYRwFOGgl7Te3xKMU8FOAA6dC35M83swx7+/725z/9/Fvrsl2iADtmh/7IdcwswyooQMZK6CnDPBTg3j3zwZ9x52+93Rl1DVq6ABbv+DPCjv8tWQBrwSf011muAFbCbyn0rfUnibgGLVMAgo+aJQpgIfyW7vibo3f9Uv51ET4bCF+Aq8NvKfi9od+THs9zEUIXgPB/Ix38SFMhZAGuDv7m6ju/duhbU2HjYTKEK8DV4b8y+FeFvlUGy0UIVYAVw28t9DWWD85hCrBi+Ms1w2oZmADKVg1/qQzalYWwHPpcmAlwlSt3/pY8hNpl8BL4kvsCXHn3txz+GdPBa+jDTADC3693OkQIfc7tb4Ug/JDgsgBXhj+io3f1o/+fJy4LcCVPez/a3BXgyrs/4Y/HVQEIv57WetP67165KgAgzU0BuPtDg5sCQN/emhN1/dm4KAB3f2hxUQBAi/kCcPeHJvMFwFzlvh95/zd/Brjy7o81MAF28KnvGigAfpDWnujrj+kViPUHMzABKlh/fPxOHwkUAEujAFiayQKw/2MWkwUAZqEABQ7Aa6EAWBoFwNLMFYADMGYyVwBgJgqApVEALI0CYGkUAEujAFgaBcDSKACWRgEKfBC3FgqApVEALI0CYGkUAEszVwALP5DCQXgd5goAzEQBsDQKsIM1aA0UAEszWQALB2GswWQBrGANio8CYGkUoIEpEJvZAnAOwAxmC2AJUyAuCoClmS6ApTWIKRCT6QJYQwniMV8AS1NgQwliMV8AQJOLAjAFoMVFASxiFYrBTQGsTQHOAzG4KYBVTALfXBXA4hRgEvjmqgAbSgBJ7gpgGeuQPy4LYHUKpHWIIvjhsgCWV6GEEvjgtgCUABJcF8BLCZgGdrkvgBdbCSiCPSEKYPlQXKIItoQogIdVaK8IV0yFK57TqodWL6zHNgk8fnPza9aaZjOew6NQBUiTwGMJktq1ny3Frdd/9rGiC1eAfB3yXIScxOsg+HVhzgA1fNO/4e9hX+gC8M0n/C3hC7ByCbjzt4U8A9xahyT2aesI/nFLTIBc9HBEf33SlpkAtRJEmgYEv8+SBUhSaDwXgeCPWboAnotA8GXc//D21Zeeh/r46dHdlz17/rLnIUyzOBUI/ffev3tz9wdPHn/uyhMTYEcetivLQOh1UYADZpeB0M9DAU6qhXNkQhD2a4mcATYRzwGwK9//N71ngO4PwnqfEJA2ksXuAgARiBWgHEmAFsmsPXj64vX93gsdGT2AhJEMbtkXmwCAR8MFyBsoOZqAGolPf3PDBShRAmjRyJZIAUb2MKCHVOa+FmDkINwaU4AE6bt/yrzIBNiUjZS+YKxL6lPfGrEC1EoASJNafZK7AkitQbwrBEnS7/qUK7/oBOA8AEkz1ujvCqAxBTYzXghi0dr7y4yrTQAOxeilFf6aHwogNQU2lABnaYa/lm31nwjbSpD/AH16gfwADXK1NVn6HZ9DE6A8JUuovZDaC8aaZoR/b7NRnwBJKgHTAMmM4LfsHoIlzwI5pgE2M8N/K8vNH4bp/cVZLfkkKHE+iOnW2qu177du5NNWoFJtJaqNRsrgW+uspxX8o5oTYKM1BXK3JkKOQtjWCnwyI/itu//mUAFmlWBztAjwaUbwN0fCf6oAM0uQUIYYZoU+ORr+0wW4ogQlSmHb7LCXzoS/qwAWSgDUnA3/pusfw/U8EaCpN5NdBdj0PiEgbSSL3QWgBLBgJPzdK1Bu9AKAXhLZO/w5wBEzPjADJIKfDK1AJckLA2qkMyY6AXJMA0iSDn6iVoCEImCEVvCnFYAioId28KcXgCLgiFnBv6wAnBNQmh36nPoZ4CzODLFdGfaa/wAsJCCzVEp0BAAAAABJRU5ErkJggg==",badge:"data:image/png;base64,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"};
+ try{const r=_reg||await swReg();if(r){await r.showNotification(title,o);return true}}catch(e){}
+ try{new Notification(title,o);return true}catch(e){}
+ return false}
+function rmTick(){const r=L.rm;if(!r.on||rmPerm()!=="granted")return;
+ const n=localNow(),now=Date.now();let ch=false;
+ for(const ev of rmEvents(n.y,n.m,n.d)){if(ev.at<=now&&now-ev.at<=20*60e3&&!L.rmf[ev.id]){L.rmf[ev.id]=ev.at;ch=true;rmShow(ev.title,ev.body,ev.id)}}
+ for(const k in L.rmf)if(now-L.rmf[k]>2*864e5){delete L.rmf[k];ch=true}
+ if(ch)saveL()}
+setInterval(rmTick,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)rmTick()});setTimeout(()=>{if(L.rm.on)swReg().then(rmTick)},1200);
+function rmStatus(){const p=rmPerm();
+ if(p==="unsupported")return"Browser ini belum mendukung notifikasi.";
+ if(p==="denied")return"Izin notifikasi diblokir. Buka pengaturan situs di browser lalu izinkan notifikasi.";
+ if(!L.rm.on)return"Nonaktif.";
+ if(_swOk===false)return"Aktif, tapi file sw.js belum ada di GitHub. Unggah sw.js bersama index.html supaya notifikasi muncul di HP.";
+ return"Aktif. Notifikasi muncul selama Deenly masih terbuka atau berjalan di latar belakang."}
+async function rmProbe(){if(L.rm.on&&_swOk===null)await swReg();const e=$("#rmst");if(e)e.textContent=rmStatus()}
+const icsT=ms=>new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+const icsE=s=>String(s).replace(/([,;\\])/g,"\\$1");
+function rmIcs(days){const n=localNow(),L2=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Deenly//ID","CALSCALE:GREGORIAN","X-WR-CALNAME:Deenly"];let c=0;
+ for(let i=0;i<days;i++){const u=new Date(Date.UTC(n.y,n.m-1,n.d+i));for(const ev of rmEvents(u.getUTCFullYear(),u.getUTCMonth()+1,u.getUTCDate())){c++;
+  L2.push("BEGIN:VEVENT",`UID:${ev.id.replace(/[: ]/g,"-")}@deenly`,`DTSTAMP:${icsT(Date.now())}`,`DTSTART:${icsT(ev.at)}`,`DTEND:${icsT(ev.at+5*60000)}`,`SUMMARY:${icsE(ev.title)}`,`DESCRIPTION:${icsE(ev.body)}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsE(ev.title)}`,"TRIGGER:PT0S","END:VALARM","END:VEVENT")}}
+ L2.push("END:VCALENDAR");return{text:L2.join("\r\n"),count:c}}
+function rmHtml(){const r=L.rm,tg=(k,l)=>`<div class="sw"><span>${l}</span><button class="tg ${r[k]?"on":""}" data-act="rm-t" data-k="${k}" aria-label="${l}"></button></div>`;
+ setTimeout(rmProbe,0);
+ return`<section class="card"><h3>Pengingat</h3>
+ <div class="sw"><span>Aktifkan notifikasi</span><button class="tg ${r.on?"on":""}" data-act="rm-master" aria-label="notifikasi"></button></div>
+ <div class="sub mt2" id="rmst">${esc(rmStatus())}</div>
+ <label class="f">Sholat yang diingatkan</label><div class="chips" style="flex-wrap:wrap;overflow:visible">${SHOLAT.map((s,i)=>`<button class="chip ${r.sh[i]?"on":""}" data-act="rm-sh" data-i="${i}">${s}</button>`).join("")}</div>
+ <label class="f">Ingatkan sebelum waktu sholat</label><div class="chips" style="flex-wrap:wrap;overflow:visible">${[[0,"Tepat waktu"],[5,"5 menit"],[10,"10 menit"],[15,"15 menit"]].map(o=>`<button class="chip ${r.pre===o[0]?"on":""}" data-act="rm-pre" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>
+ <div class="mt">${tg("dhuha","Sholat Dhuha")}${tg("dzp","Dzikir pagi")}${tg("dzs","Dzikir petang")}${tg("puasa","Puasa sunnah (malam sebelumnya)")}${tg("chk","Checklist harian")}</div>
+ ${r.chk?`<div class="row mt"><span class="sp">Jam checklist</span><div style="width:160px"><input type="time" value="${esc(r.chkAt)}" data-in="rmchk" aria-label="Jam checklist"></div></div>`:""}
+ <div class="row gap mt wrap"><button class="btn" data-act="rm-test">Tes notifikasi</button></div>
+ <div class="sub mt">Notifikasi dari browser hanya muncul saat Deenly sedang terbuka atau berjalan di latar belakang. Untuk pengingat yang pasti muncul walau browser ditutup, masukkan jadwalnya ke aplikasi Kalender di HP.</div>
+ <div class="row gap mt wrap"><button class="btn" data-act="rm-ics">Unduh jadwal 30 hari (Kalender)</button></div>
+ <div class="sub mt2">Setelah terunduh, buka file .ics-nya lalu impor ke Kalender. Jadwal dihitung dari lokasi dan pilihan di atas, jadi unduh ulang tiap sebulan.</div></section>`}
+Object.assign(ACT,{
+ "rm-master":async()=>{const r=L.rm;if(!rmSup()){toast("Browser ini belum mendukung notifikasi");return}
+  if(r.on){r.on=false;saveL();render();return}
+  let p=Notification.permission;if(p==="default"){try{p=await Notification.requestPermission()}catch(e){}}
+  if(p!=="granted"){r.on=false;saveL();render();toast("Izin notifikasi belum diberikan");return}
+  r.on=true;saveL();await swReg();render();rmTick()},
+ "rm-sh":t=>{const i=+t.dataset.i;L.rm.sh[i]=L.rm.sh[i]?0:1;saveL();t.classList.toggle("on")},
+ "rm-pre":t=>{L.rm.pre=+t.dataset.v;saveL();render()},
+ "rm-t":t=>{const k=t.dataset.k;L.rm[k]=L.rm[k]?0:1;saveL();render()},
+ "rm-test":async()=>{if(rmPerm()!=="granted"){toast("Aktifkan notifikasi dulu");return}const ok=await rmShow("Deenly","Notifikasi berfungsi.","test");toast(ok?"Notifikasi tes dikirim":"Gagal menampilkan notifikasi")},
+ "rm-ics":()=>{const o=rmIcs(30);if(!o.count){toast("Pilih minimal satu pengingat");return}download("deenly-pengingat.ics",o.text,"text/calendar");toast(o.count+" pengingat diunduh")}});
+INP.rmchk=t=>{if(/^\d\d:\d\d$/.test(t.value)){L.rm.chkAt=t.value;saveL()}};
 
 /* ===== Mulai ===== */
 (function boot(){
